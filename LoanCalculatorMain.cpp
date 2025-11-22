@@ -6,9 +6,6 @@
 #include <stdexcept>
 #include <string>
 
-#include <QApplication>
-
-#include <LoanCalcQtMainWindow.h>
 #include <CmdLineParser.h>
 #include <LoanCalculator.h>
 
@@ -125,15 +122,6 @@ int main(int argc, char **argv)
   LoanCalculator calculator;
 
   // If no arguments are given, then launch the GUI
-  if(argc == 1)
-  {
-    QApplication app(argc, argv);
-
-    LoanCalcQtMainWindow mainWindow(&calculator);
-    mainWindow.show();
-
-    return app.exec();
-  }
 
   //
   // Parse the command line arguments
