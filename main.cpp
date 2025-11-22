@@ -136,16 +136,17 @@ public:
     }
     
     // Other calculation methods can be added here later
-    string toString() const {
-        stringstream ss;
-        ss << "Loan Amount: " << amount << endl;
-        ss << "Interest Rate: " << interest << "%" << endl;
-        ss << "Loan Period: " << periodTotal << " months" << endl;
-        if(initialPayment != 0) ss << "Initial Payment: " << initialPayment << endl;
-        if(openingFee != 0) ss << "Opening Fee: " << openingFee << endl;
-        if(openingPercent != 0) ss << "Opening Percent: " << openingPercent << "%" << endl;
-        return ss.str();
-    }
+   string toString() const {
+    stringstream ss;
+    ss << fixed << setprecision(2);
+    ss << "Loan Amount: " << amount << endl;
+    ss << "Interest Rate: " << interest << "%" << endl;
+    ss << "Loan Period: " << periodTotal << " months" << endl;
+    if(initialPayment != 0) ss << "Initial Payment: " << initialPayment << endl;
+    if(openingFee != 0) ss << "Opening Fee: " << openingFee << endl;
+    if(openingPercent != 0) ss << "Opening Percent: " << openingPercent << "%" << endl;
+    return ss.str();
+}
 };
 
 void printUsage() {
