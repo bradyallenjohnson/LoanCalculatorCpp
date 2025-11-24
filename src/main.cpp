@@ -3,7 +3,7 @@
 using namespace std;
 
 int main(){
-    double loan_amount,interest_rate,number_of_years,total_amount,monthly_amount;
+    double long loan_amount,interest_rate,number_of_years,total_amount,monthly_amount;
 
 	cout<<"Enter the loan amount: ";
 	cin>>loan_amount;
