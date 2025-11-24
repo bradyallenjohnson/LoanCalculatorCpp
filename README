@@ -1,3 +1,43 @@
+
+	# REFACTORED LEGACY LOAN CALCULATOR
+ AIM: 
+
+- We need to identify and fix bugs
+- Adding input validation to prevent negative or invalid loan amounts
+- Fixing potential integer overflow
+- Removing hardcoded values
+- Adding configuration files
+- Unit testing
+- Documenting the code using Doxygen
+
+
+## How to Build
+
+Open terminal in the project folder and run:
+
+g++ -std=c++11 *.cpp -o calc
+
+
+## How to Run
+
+./calc -cp -a 100000 -i 12 -n 360
+
+Options:
+-a : loan amount
+-i : interest rate
+-n : number of payments
+-cp: calculate monthly payment
+
+
+## New Files Added
+
+- Loan.h
+- Loan.cpp
+- config.txt
+- test/test_emi.cpp (unit tests)
+
+
+
 A simple loan calculator written in C++ using a Qt GUI.
 
 Can be compiled with either make or SCons as follows:
