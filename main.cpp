@@ -1,50 +1,75 @@
 #include <iostream>
 #include <fstream>
+#include <string>
+#include <iomanip>
+#include "loan.hpp"
+#include "utils.hpp"
 
 using namespace std;
 
-void validate(long double& n);
-
-
-int main()
+int main(int argc, char *argv[])
 {
-	long double loan_amount, interest_rate, number_of_years, total_amount, monthly_amount;
-	string s = "";
-	ifstream in;
-	in.open("config.txt");
-	cout << "Enter the loan amount: ";
-	getline(cin, s);
-	loan_amount = stoi(s);
-	validate(loan_amount);
-	cout << endl;
+    long double loanAmount, interestRate, numberOfYears, totalAmount, monthlyAmount;
+    string s = "";
 
+    // Check for command-line arguments
+    if(argc == 4)
+    {
+        // Convert command-line arguments to numbers
+        loanAmount = stringToLongDouble(argv[1]);
+        validate(loanAmount, "loan amount");
 
-	cout << "Enter the interest rate: ";
-	getline(cin, s);
-	interest_rate = stoi(s);		//Converts string to int
-	validate(interest_rate);
-	cout << endl;
+        interestRate = stringToLongDouble(argv[2]);
+        validate(interestRate, "interest rate");
 
-	cout << "The number of years: ";
-	getline(cin, s);
-	number_of_years = stoi(s);
-	validate(number_of_years);
-	cout << endl;
+        numberOfYears = stringToLongDouble(argv[3]);
+        validate(numberOfYears, "number of years");
+    }
+    else if(argc == 1) // No arguments, use interactive input
+    {
+        cout << "Enter the loan amount: ";
+        getline(cin, s);
+        loanAmount = stringToLongDouble(s);
+        validate(loanAmount, "loan amount");
+        cout << endl;
 
-	total_amount = (number_of_years * loan_amount) + (number_of_years * loan_amount * (interest_rate / 100.00));
-	monthly_amount = total_amount / (number_of_years * 12);
+        cout << "Enter the interest rate: ";
+        getline(cin, s);
+        interestRate = stringToLongDouble(s);
+        validate(interestRate, "interest rate");
+        cout << endl;
 
-	cout << "Total amount to be paid: " << total_amount << endl;
-	cout << "Total interest: " << total_amount - (number_of_years * loan_amount) << endl;
-	cout << "Monthly amount to be paid: " << monthly_amount << endl;
+        cout << "The number of years: ";
+        getline(cin, s);
+        numberOfYears = stringToLongDouble(s);
+        validate(numberOfYears, "number of years");
+        cout << endl;
+    }
+    else 
+    {
+        cout << "Usage: " << argv[0] << " <loan_amount> <interest_rate> <years>" << endl;
+        return 1;
+    }
 
-	return 0;
-}
+    // Optional: file example if needed
+    ifstream in("config.txt"); 
+    if(in.is_open())
+    {
+        // You can read configuration values here if desired
+        in.close();
+    }
 
-void validate(long double& n)  //If we had to take input via cin, we might have used while loop unless valid input. But that does not make sense with file Handling
-{
-	if(n<0)
-		cout << "Invalid years! Program Terminated";
-	exit(1);
+    // Calculate amounts
+    totalAmount = calculateTotalAmount(loanAmount, interestRate, numberOfYears);
+    monthlyAmount = calculateMonthlyAmount(totalAmount, numberOfYears);
 
+    // Set 2 decimal places for money values
+    cout << fixed << setprecision(2);
+
+    // Output results
+    cout << "Total amount to be paid: " << totalAmount << endl;
+    cout << "Total interest: " << totalAmount - (numberOfYears * loanAmount) << endl;
+    cout << "Monthly amount to be paid: " << monthlyAmount << endl;
+
+    return 0;
 }
