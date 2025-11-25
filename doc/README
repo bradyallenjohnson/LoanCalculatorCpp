@@ -1,53 +1,30 @@
-A simple loan calculator written in C++ using a Qt GUI.
+🧾 Simple Calculator — Bug Fixing & Testing Assignment
 
-Can be compiled with either make or SCons as follows:
-# make
--- OR --
-# scons
+This project is a simple calculator application written in C++.
+The goal of the assignment was to analyze the given code, identify bugs, fix them, and then perform proper testing to ensure correct functionality.
 
-The following can be calculated given the correct inputs:
-- Monthly Payment
-- Amount
-- Interest
-- Number of payments
-- Balance
+🔧 Fixes Implemented
+✅ 1. Input Validation Added
 
-Inputs are the following and should be supplied depending on the aforementioned calculation type:
-- Amount
-- Initial Payment
-- Loan Fee %
-- Interest %
-- Payment
-- Months
+The original program accepted negative or invalid values.
+A validation check was added to ensure that only valid inputs are processed.
 
-Usage:
-Input values:
-   -N Set the total loan period in months. Ej: 60
-   -a Set the initial amount. Ej: 19300
-   -ai Set the initial payment, loan will be for (initial amount - initial
-       payment) Ej: 1000, Default 0.0
-   -ca Calculate the initial loan amount, given: monthly payment, loan period,
-       and interest
-   -cb Calculate the loan balance after making several payments, given:
-       loan amount, interest, monthly payment and number of
-       monthly payments made so far
-   -ci Calculate the loan interest, given: loan amount, loan period,
-       and monthly payment
-   -cn Calculate the number of payments needed to pay a loan, given:
-       loan amount, monthly payment, interest
-   -cp Calculate the monthly loan payment, given: loan amount, loan period,
-       and interest
-   -i Set the yearly interest rate. Ej: 6.75
-   -n Set the elapsed period in months. Ej: 32
-   -of Set fees for opening the loan. Ej: 100, Default 0.0
-   -op Set fees for opening the loan, charged as a percentage.
-       Ej: 2.75%, Default 0.0%
-   -p Set the monthly loan payment. Ej: 325.67
+✅ 2. Wrong Calculations Fixed
 
-Calculations: Mutually Exclusive options, one and only one can be set:
-  -cb -cp -cn -ca -ci 
+Some operations produced incorrect results due to integer division or incorrect formulas.
+The issue was fixed by using proper data types and correct arithmetic logic.
 
-Use one of the following options to display this message:
-   -h -help --h --help -?
+✅ 3. Division by Zero Handled
 
-With no options set, a GUI will be launched
+Originally, dividing by zero caused the program to crash.
+Now, the program displays an error message instead.
+
+✅ 4. Code Structured & Cleaned
+
+The project was separated into:
+
+main.cpp
+
+Loan.cpp
+
+Loan.h
