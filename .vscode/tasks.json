@@ -1,0 +1,56 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build LoanCalculator",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-I./src",
+                "src/main.cpp",
+                "src/loan.cpp",
+                "src/utils.cpp",
+                "-o",
+                "calc.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Build Tests (GoogleTest)",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "-I./src",
+                "-I./tests",
+                "-I\"E:/3rd Semester/ISE/googletest/googletest/include\"",
+                "tests/test.cpp",
+                "E:/3rd Semester/ISE/googletest/googletest/src/gtest-all.cc",
+                "src/loan.cpp",
+                "src/utils.cpp",
+                "-o",
+                "test_loan.exe"
+            ],
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Run LoanCalculator",
+            "type": "shell",
+            "command": ".\\calc.exe",
+            "group": "test"
+        },
+        {
+            "label": "Run Tests",
+            "type": "shell",
+            "command": ".\\test_loan.exe",
+            "group": "test"
+        }
+    ]
+}
+
