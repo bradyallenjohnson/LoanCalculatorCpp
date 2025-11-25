@@ -1,0 +1,133 @@
+\doxysection{Cmd\+Line\+Parser.\+h}
+\hypertarget{_cmd_line_parser_8h_source}{}\label{_cmd_line_parser_8h_source}\index{src/CmdLineParser.h@{src/CmdLineParser.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CMDLINEPARSER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CMDLINEPARSER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_cmd_line_option}{CmdLineOption}}\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_cmd_line_option}{\string~CmdLineOption}}()\ \{\}}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keyword}{virtual}\ std::string\ getArg()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00013\ \};}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }CmdLineOptionFlag\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_cmd_line_option}{CmdLineOption}}\ \{}
+\DoxyCodeLine{00016\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00017\ \ \ \ \ std::string\ arg;}
+\DoxyCodeLine{00018\ \ \ \ \ std::string\ helpText;}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ required;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{int}\ valueKey;}
+\DoxyCodeLine{00021\ \ \ \ \ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ CmdLineOptionFlag(\textcolor{keyword}{const}\ std::string\ \&arg,\ \textcolor{keyword}{const}\ std::string\ \&helpText,\ \textcolor{keywordtype}{bool}\ required,\ \textcolor{keywordtype}{int}\ valueKey)}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ :\ arg(arg),\ helpText(helpText),\ required(required),\ valueKey(valueKey)\ \{\}}
+\DoxyCodeLine{00025\ \ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ std::string\ getArg()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ arg;\ \}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{int}\ getValueKey()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ valueKey;\ \}}
+\DoxyCodeLine{00028\ \};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{class\ }CmdLineOptionFloat\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_cmd_line_option}{CmdLineOption}}\ \{}
+\DoxyCodeLine{00031\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00032\ \ \ \ \ std::string\ arg;}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{float}\ value;}
+\DoxyCodeLine{00034\ \ \ \ \ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00036\ \ \ \ \ CmdLineOptionFloat(\textcolor{keyword}{const}\ std::string\ \&arg,\ \textcolor{keyword}{const}\ std::string\ \&helpText)\ }
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ :\ arg(arg),\ value(0.0f)\ \{\}}
+\DoxyCodeLine{00038\ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ std::string\ getArg()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ arg;\ \}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{float}\ getValue()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ value;\ \}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ setValue(\textcolor{keywordtype}{float}\ val)\ \{\ value\ =\ val;\ \}}
+\DoxyCodeLine{00042\ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{keyword}{class\ }CmdLineOptionInt\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_cmd_line_option}{CmdLineOption}}\ \{}
+\DoxyCodeLine{00045\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00046\ \ \ \ \ std::string\ arg;}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{int}\ value;}
+\DoxyCodeLine{00048\ \ \ \ \ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00050\ \ \ \ \ CmdLineOptionInt(\textcolor{keyword}{const}\ std::string\ \&arg,\ \textcolor{keyword}{const}\ std::string\ \&helpText)\ }
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ :\ arg(arg),\ value(0)\ \{\}}
+\DoxyCodeLine{00052\ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \ \ std::string\ getArg()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ arg;\ \}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{int}\ getValue()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ value;\ \}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ setValue(\textcolor{keywordtype}{int}\ val)\ \{\ value\ =\ val;\ \}}
+\DoxyCodeLine{00056\ \};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{keyword}{class\ }CmdLineParser\ \{}
+\DoxyCodeLine{00059\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00060\ \ \ \ \ std::vector<CmdLineOption*>\ options;}
+\DoxyCodeLine{00061\ \ \ \ \ std::map<std::string,\ CmdLineOption*>\ optionMap;}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{int}\ minArgs;}
+\DoxyCodeLine{00063\ \ \ \ \ }
+\DoxyCodeLine{00064\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00065\ \ \ \ \ CmdLineParser()\ :\ minArgs(0)\ \{\}}
+\DoxyCodeLine{00066\ \ \ \ \ \string~CmdLineParser()\ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ opt\ :\ options)\ \textcolor{keyword}{delete}\ opt;}
+\DoxyCodeLine{00068\ \ \ \ \ \}}
+\DoxyCodeLine{00069\ \ \ \ \ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{void}\ setMinNumberArgs(\textcolor{keywordtype}{int}\ min)\ \{\ minArgs\ =\ min;\ \}}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{void}\ setMainHelpText(\textcolor{keyword}{const}\ std::string\ \&text)\ \{\}}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ setMainHelpTextEnd(\textcolor{keyword}{const}\ std::string\ \&text)\ \{\}}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{void}\ setMutExclUsageText(\textcolor{keyword}{const}\ std::string\ \&text)\ \{\}}
+\DoxyCodeLine{00074\ \ \ \ \ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{void}\ addMutExclCmdLineOption(\mbox{\hyperlink{class_cmd_line_option_flag}{CmdLineOptionFlag}}\ *option)\ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ options.push\_back(option);}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ optionMap[option-\/>getArg()]\ =\ option;}
+\DoxyCodeLine{00078\ \ \ \ \ \}}
+\DoxyCodeLine{00079\ \ \ \ \ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{void}\ addCmdLineOption(\mbox{\hyperlink{class_cmd_line_option}{CmdLineOption}}\ *option)\ \{}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ options.push\_back(option);}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ optionMap[option-\/>getArg()]\ =\ option;}
+\DoxyCodeLine{00083\ \ \ \ \ \}}
+\DoxyCodeLine{00084\ \ \ \ \ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{bool}\ parseCmdLine(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}\ **argv)\ \{}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Simple\ parsing\ -\/\ always\ return\ true\ for\ now}}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 1;\ i\ <\ argc;\ i++)\ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ std::string\ arg\ =\ argv[i];}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (optionMap.find(arg)\ !=\ optionMap.end())\ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Set\ values\ for\ next\ arguments}}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ +\ 1\ <\ argc)\ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ nextArg\ =\ std::string(argv[i\ +\ 1]);}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (nextArg[0]\ !=\ \textcolor{charliteral}{'-\/'})\ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ floatOpt\ =\ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{class_cmd_line_option_float}{CmdLineOptionFloat}}*\textcolor{keyword}{>}(optionMap[arg]))\ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ floatOpt-\/>setValue(std::stof(nextArg));}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ i++;}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{auto}\ intOpt\ =\ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{class_cmd_line_option_int}{CmdLineOptionInt}}*\textcolor{keyword}{>}(optionMap[arg]))\ \{}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ intOpt-\/>setValue(std::stoi(nextArg));}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ i++;}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00106\ \ \ \ \ \}}
+\DoxyCodeLine{00107\ \ \ \ \ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{void}\ printUsage()\ \{}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}Loan\ Calculator\ Usage:"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ std::cout\ <<\ \textcolor{stringliteral}{"{}./calc\ -\/cp\ -\/a\ <amount>\ -\/i\ <interest>\ -\/n\ <months>"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00111\ \ \ \ \ \}}
+\DoxyCodeLine{00112\ \ \ \ \ }
+\DoxyCodeLine{00113\ \ \ \ \ \mbox{\hyperlink{class_cmd_line_option}{CmdLineOption}}*\ getCmdLineOption(\textcolor{keyword}{const}\ std::string\ \&arg)\ \{}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (optionMap.find(arg)\ !=\ optionMap.end())\ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ optionMap[arg];}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00118\ \ \ \ \ \}}
+\DoxyCodeLine{00119\ \ \ \ \ }
+\DoxyCodeLine{00120\ \ \ \ \ \mbox{\hyperlink{class_cmd_line_option}{CmdLineOption}}*\ getMutExclOption()\ \{}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Return\ first\ option\ for\ simplicity}}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!options.empty())\ \textcolor{keywordflow}{return}\ options[0];}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00124\ \ \ \ \ \}}
+\DoxyCodeLine{00125\ \};}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
