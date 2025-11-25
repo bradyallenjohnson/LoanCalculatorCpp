@@ -1,0 +1,5 @@
+# Configuration file for LoanCalculator
+# Used to remove hardcoded values (Assignment Task 2.c)
+
+# OUTPUT_PRECISION controls the decimal places for financial output
+OUTPUT_PRECISION=4
