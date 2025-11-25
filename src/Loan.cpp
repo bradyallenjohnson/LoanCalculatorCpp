@@ -38,10 +38,10 @@ double LoanCalculator::getOpeningFee() const { return openingFee; }
 double LoanCalculator::calculatePayment() {
     validateInputs();
     
-    if (interest == 0.0) {
-        double actualAmount = amount - initialPayment;
-        actualAmount = actualAmount + openingFee + (actualAmount * (openingPercent / 100.0));
-        return actualAmount / periodTotal;
+    if (interest==0.0) {
+        double actualAmount=amount-initialPayment;
+        actualAmount=actualAmount+openingFee+(actualAmount*(openingPercent / 100.0));
+        return actualAmount/periodTotal;
     }
     
     double monthlyRate = interest / 100.0 / 12.0;

@@ -23,14 +23,14 @@ using namespace std;
  */
 class LoanCalculator {
 private:
-    double amount;          ///< Principal loan amount
-    double interest;        ///< Yearly interest rate in percentage
-    double payment;         ///< Monthly payment amount
-    int periodTotal;        ///< Total loan period in months
-    int periodElapsed;      ///< Number of payments made so far
-    double initialPayment;  ///< Initial down payment
-    double openingFee;      ///< Fixed opening fee
-    double openingPercent;  ///< Opening fee as percentage of loan amount
+    double amount;      
+    double interest;       
+    double payment;         
+    int periodTotal;        
+    int periodElapsed;      
+    double initialPayment;  
+    double openingFee;      
+    double openingPercent;  
 
     /**
      * @brief Validates all input parameters
