@@ -1,10 +1,10 @@
-
 #include <stdlib.h>
 
 #include <exception>
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <fstream>  // for config.txt
 
 #include <QApplication>
 
@@ -122,6 +122,26 @@ CALC_TYPE parseCommandLine(int argc, char **argv, CmdLineParser &clp, LoanCalcul
 //
 int main(int argc, char **argv)
 {
+  long double defaultInterest = 10;
+  long double defaultAmount = 100000;
+  int defaultTenure = 360;
+
+  // Load defaults from config.txt
+  ifstream cfg("config.txt");
+  if(cfg)
+  {
+      string key;
+      char eq;
+      long double val;
+      while(cfg >> key >> eq >> val)
+      {
+          if(eq != '=') continue;
+          if(key == "default_interest") defaultInterest = val;
+          else if(key == "default_amount") defaultAmount = val;
+          else if(key == "default_tenure") defaultTenure = static_cast<int>(val);
+      }
+  }
+
   LoanCalculator calculator;
 
   // If no arguments are given, then launch the GUI
@@ -141,6 +161,26 @@ int main(int argc, char **argv)
   CmdLineParser clp;
   loadCmdLine(clp);
   CALC_TYPE ct = parseCommandLine(argc, argv, clp, calculator);
+
+  // Input validation with defaults
+  if (calculator.getAmount() <= 0) calculator.setAmount(defaultAmount);
+  if (calculator.getInterest() <= 0) calculator.setInterest(defaultInterest);
+  if (calculator.getPeriodTotal() <= 0) calculator.setPeriodTotal(defaultTenure);
+
+  if (calculator.getAmount() <= 0) {
+      cerr << "Error: Loan amount must be positive." << endl;
+      return 1;
+  }
+
+  if (calculator.getInterest() <= 0) {
+      cerr << "Error: Interest rate must be positive." << endl;
+      return 1;
+  }
+
+  if (calculator.getPeriodTotal() <= 0) {
+      cerr << "Error: Loan tenure (months) must be positive." << endl;
+      return 1;
+  }
 
   try
   {
@@ -195,9 +235,8 @@ int main(int argc, char **argv)
   catch(const exception &e)
   {
     cerr << "Error executing loan calculator: " << + e.what() << endl;
-    //printUsage();
-    //return 0;
   }
 
   cout << endl;
 }
+
