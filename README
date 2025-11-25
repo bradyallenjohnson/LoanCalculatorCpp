@@ -7,7 +7,7 @@ Can be compiled with either make or SCons as follows:
 
 Build and run instructions: 
 g++ -std=c++11 main.cpp -o calc
-./calc -cp -a 100000 -i 12 -n 360 --> (where a=prinicipal amount, i=interest rate and n =number of payments)
+./calc -cp -a 100000 -i 12 -n 360 --> (where a=principal amount, i=interest rate and n =number of payments)
 
 The following can be calculated given the correct inputs:
 - Monthly Payment
