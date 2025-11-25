@@ -6,3 +6,6 @@ nbproject/
 .sconsign.dblite
 loanCalculator
 moc*.cc
+calc       
+*.exe         
+docs/html/
