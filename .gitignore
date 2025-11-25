@@ -2,6 +2,8 @@
 build/
 cmake-build-*/
 out/
+docs/
+*.tag
 
 # CMake generated files
 CMakeCache.txt
@@ -24,3 +26,19 @@ loan_calculator
 *.dll
 *.a
 *.lib
+
+# Backup files
+*.bak
+*.backup
+
+# Core dumps
+core
+core.*
+vgcore.*
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp 

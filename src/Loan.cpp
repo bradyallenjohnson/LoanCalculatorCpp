@@ -1,9 +1,17 @@
+/**
+* @file Loan.cpp
+* @author Ramzan
+* @brief Implementation of Loan class for EMI calculation
+*/
 #include "Loan.h"
 #include <cmath>
 #include<fstream>
 #include<sstream>
 #include<stdexcept>
 
+/**
+ * @brief Default Constructor
+ */
 Loan::Loan(){
   data["amount"] = 0.0;
   data["interest_rate"] = 0.0;
@@ -15,26 +23,52 @@ Loan::Loan(){
   data["total_interest"] = 0.0;
 }
 
+/**
+ * @brief Set the loan amount
+ */
 void Loan::setAmount(ld amount){
   data["amount"] = amount;
 }
+
+/**
+ * @brief Set the interest rate
+ */
 void Loan::setInterestRate(ld rate){
   data.at("interest_rate") = rate;
 }
+
+/**
+ * @brief Set the loan duration in years
+ */
 void Loan::setYears(ld years){
   data["years"] = years;
 }
 
+/**
+ * @brief Get the loan amount
+ */
 ld Loan::getAmount() const{
   return data.at("amount");
 }
+
+/**
+ * @brief Get the interest rate
+ */
 ld Loan::getInterestRate() const{
   return data.at("interest_rate");
 }
+
+/**
+ * @brief Get the loan duration in years
+ */
 ld Loan::getYears() const{
   return data.at("years");
 }
 
+/**
+* @brief Compute EMI and related values
+* @details Uses the standard EMI formula to compute monthly EMI, total payment, and total interest.
+*/
 void Loan::compute(){
   ld principal = data.at("amount");
   ld annual_rate = data["interest_rate"];
@@ -48,7 +82,7 @@ void Loan::compute(){
 
   // EMI Calculation
   
-  // no interest case
+  // no interest case (0)
   if(rate_per_month==0.0L){
     ld emi= principal/no_of_months;
     data["emi"] = emi;
@@ -69,20 +103,41 @@ void Loan::compute(){
   data["total_interest"] = total_interest;
 }
 
+/**
+ * @brief Get the monthly EMI
+ */
 ld Loan::getEMI() const{
   return data.at("emi");
 }
+
+/**
+ * @brief Get the total payment
+ */
 ld Loan::getTotalPayment() const{
   return data.at("total_payment");
 }
+
+/**
+ * @brief Get the total interest
+ */
 ld Loan::getTotalInterest() const{
   return data.at("total_interest");
 }
 
+/**
+ * @brief Validate loan parameters
+ * @return true if amount > 0, interest_rate >= 0, years > 0
+ */
 bool Loan::isValid() const{
   return (data.at("amount") > 0.0) && (data.at("interest_rate") >= 0.0) && (data.at("years") > 0.0);
 }
 
+/**
+ * @brief Load loan configuration from a file
+ * @param file Path to the configuration file
+ * @throws runtime_error if file cannot be opened
+ * @details The configuration file should have lines in the format:
+ */
 void Loan::loadConfig(const std::string& file){
   std::ifstream file1(file);
   if(!file1.is_open()){

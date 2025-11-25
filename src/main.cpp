@@ -1,3 +1,8 @@
+/**
+* @file main.cpp
+* @author Ramzan
+* @brief Main program to interact with Loan EMI Calculator
+*/
 #include<iostream>
 #include<string>
 #include"Loan.h"
@@ -5,6 +10,9 @@
 using namespace std;
 using ld= long double;
 
+/**
+* @brief Displays the menu options
+*/
 void menu(){
   cout<<"\n================ Loan EMI Calculator ================\n";
   cout<<"1. Enter values manually\n";
@@ -15,6 +23,10 @@ void menu(){
   cout<<"=====================================================\n";
 }
 
+/**
+* @brief Main function to run the Loan EMI Calculator program
+* @return 0 on successful execution
+*/
 int main(){
   Loan loan;
   int choice;
