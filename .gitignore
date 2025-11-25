@@ -1,8 +1,18 @@
-*.[oa]
-*~
-*.mk
+# Ignore build files
+*.o
+*.obj
+*.exe
+calc
+
+# Ignore CMake build directories
 build/
-nbproject/
-.sconsign.dblite
-loanCalculator
-moc*.cc
+cmake-build-debug/
+cmake-build-release/
+
+# Temporary files
+*.log
+*.tmp
+*.cache
+
+# VS Code settings
+.vscode/
