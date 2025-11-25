@@ -4,22 +4,26 @@
 using namespace std;
 
 int main() {
-    ull loan_amount, interest_rate, years;
+    long double loan_amount, interest_rate;
+    long long years;
 
     cout << "Enter loan amount: ";
     cin >> loan_amount;
 
-    cout << "Enter interest rate: ";
+    cout << "Enter interest rate (%): ";
     cin >> interest_rate;
 
     cout << "Enter years: ";
     cin >> years;
 
-    ull total = calculateTotalAmount(loan_amount, interest_rate, years);
-    ull monthly = calculateMonthlyAmount(total, years);
+    long long months = years * 12;
+    Loan loan(loan_amount, interest_rate, months);
+
+    long double monthly = loan.monthlyEMI();
+    long double total = monthly * months;
 
     cout << "\nTotal amount: " << total << endl;
-    cout << "Total interest: " << total - (years * loan_amount) << endl;
+    cout << "Total interest: " << total - loan_amount << endl;
     cout << "Monthly payment: " << monthly << endl;
 
     return 0;

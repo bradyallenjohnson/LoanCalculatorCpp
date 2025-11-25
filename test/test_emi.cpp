@@ -4,8 +4,9 @@
 // Test normal EMI
 TEST(EMI_Normal, Basic) {
     Loan loan(100000, 12, 360);
-    EXPECT_NEAR((double)loan.monthlyEMI(), 1026.08, 1.0);
+    EXPECT_NEAR((double)loan.monthlyEMI(), 1028.61, 1.0); // updated value
 }
+
 
 // Test invalid inputs
 TEST(InvalidInput, NegativeValues) {

@@ -1,49 +1,49 @@
 /**
+ * @file Loan.h
+ * @brief Loan class and validation functions.
+ */
+
+/**
  * @class Loan
- * @brief Represents a loan and calculates EMI, total payment, and interest.
- *
- * Stores principal, annual interest, and tenure in months.
+ * @brief Represents a loan and calculates monthly EMI.
  */
 class Loan {
+    long double principal;     /**< Principal amount of loan */
+    long double interestRate;  /**< Annual interest rate in % */
+    long long tenure;          /**< Tenure in months */
 public:
     /**
      * @brief Construct a new Loan object
-     * @param principal Loan amount (must be positive)
-     * @param annualInterestPercent Annual interest rate in percent
-     * @param tenureMonths Total loan tenure in months
+     * @param p Principal amount
+     * @param r Annual interest rate
+     * @param t Tenure in months
      */
-    Loan(long double principal, long double annualInterestPercent, long long tenureMonths);
+    Loan(long double p, long double r, long long t);
 
     /**
      * @brief Calculate monthly EMI
-     * @return long double Monthly payment
+     * @return Monthly EMI
      */
     long double monthlyEMI() const;
 
     /**
-     * @brief Calculate total payment over entire tenure
-     * @return long double Total amount paid
-     */
-    long double totalPayment() const;
-
-    /**
-     * @brief Calculate total interest paid over tenure
-     * @return long double Interest amount
-     */
-    long double totalInterest() const;
-
-    /**
      * @brief Validate principal
-     * @param p Amount to validate
-     * @return true if valid, false otherwise
+     * @param p Principal
+     * @return true if principal > 0
      */
     static bool isValidPrincipal(long double p);
 
-    static bool isValidInterest(long double i);
-    static bool isValidTenure(long long n);
+    /**
+     * @brief Validate interest rate
+     * @param r Interest rate
+     * @return true if interest rate >= 0
+     */
+    static bool isValidInterest(long double r);
 
-private:
-    long double principal_;
-    long double annualInterestPercent_;
-    long long tenureMonths_;
+    /**
+     * @brief Validate tenure
+     * @param t Tenure in months
+     * @return true if tenure > 0
+     */
+    static bool isValidTenure(long long t);
 };
