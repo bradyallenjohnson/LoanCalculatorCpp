@@ -1,4 +1,7 @@
 #include "Loan.h"
+#include <cstdint>
+
+typedef unsigned long long ull;
 
 ull calculateTotalAmount(ull loan_amount, ull interest_rate, ull years) {
     double interest = years * loan_amount * (interest_rate / 100.0);
