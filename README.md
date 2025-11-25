@@ -51,3 +51,7 @@ Use one of the following options to display this message:
    -h -help --h --help -?
 
 With no options set, a GUI will be launched
+##Build 
+g++ -std=c++11 *.cpp -o calc
+## Run
+./calc -cp -a 100000 -i 12 -n 360
