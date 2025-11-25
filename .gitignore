@@ -2,8 +2,6 @@
 build/
 cmake-build-*/
 out/
-docs/
-*.tag
 
 # CMake generated files
 CMakeCache.txt

@@ -1,0 +1,7 @@
+<map id="LoanTest" name="LoanTest">
+<area shape="rect" id="Node000001" title="Test fixture for Loan class tests." alt="" coords="66,106,144,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,106,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="70,45,101,105,96,106,67,49"/>
+<area shape="rect" id="Node000003" href="$classLoan.html" title="Calculate EMI for Loans." alt="" coords="129,5,182,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="145,45,114,107,110,104,140,47"/>
+</map>

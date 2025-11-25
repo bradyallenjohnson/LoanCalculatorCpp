@@ -1,0 +1,8 @@
+<map id="Loan::setInterestRate" name="Loan::setInterestRate">
+<area shape="rect" id="Node000001" title="Set Interest Rate." alt="" coords="285,31,445,58"/>
+<area shape="rect" id="Node000002" href="$classLoan.html#a4792120401536f1ead9fbeb450bbc251" title="Load loan parameters from file." alt="" coords="108,5,237,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,32,238,30,238,25,273,32"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Main function to run the Loan EMI Calculator program." alt="" coords="5,31,60,58"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="269,47,60,47,60,42,269,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,35,61,42,60,37,95,33"/>
+</map>
