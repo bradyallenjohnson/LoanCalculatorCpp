@@ -1,26 +1,82 @@
 #include<iostream>
+#include<string>
+#include"Loan.h"
 
 using namespace std;
+using ld= long double;
+
+void menu(){
+  cout<<"\n================ Loan EMI Calculator ================\n";
+  cout<<"1. Enter values manually\n";
+  cout<<"2. Load Config from File\n";
+  cout<<"3. Compute EMI\n";
+  cout<<"4. Show Results\n";
+  cout<<"5. Exit\n";
+  cout<<"=====================================================\n";
+}
 
 int main(){
-    double long loan_amount,interest_rate,number_of_years,total_amount,monthly_amount;
+  Loan loan;
+  int choice;
 
-	cout<<"Enter the loan amount: ";
-	cin>>loan_amount;
-	cout<<endl;
-	cout<<"Enter the interest rate: ";
-	cin>>interest_rate;
-	cout<<endl;
-	cout<<"The number of years: ";
-	cin>>number_of_years;
-	cout<<endl;
+  do{
+    menu();
+    cout<<"Enter your choice: ";
+    cin>>choice;
 
-	total_amount=(number_of_years*loan_amount)+(number_of_years*loan_amount*(interest_rate/100.00));
-	monthly_amount=total_amount/(number_of_years*12);
+    switch(choice){
+      case 1:{
+        ld amount, rate, years;
+        cout<<"Enter Loan Amount: ";
+        cin>>amount;
+        cout<<"Enter Annual Interest Rate (in %): ";
+        cin>>rate;
+        cout<<"Enter Loan Tenure (in years): ";
+        cin>>years;
 
-	cout<<"Total amount to be paid: "<<total_amount<<endl;
-	cout<<"Total interest: "<<total_amount-(number_of_years*loan_amount)<<endl;
-	cout<<"Monthly amount to be paid: "<<monthly_amount<<endl;
+        loan.setAmount(amount);
+        loan.setInterestRate(rate);
+        loan.setYears(years);
+        break;
+      }
+      case 2:{
+        try{
+          loan.loadConfig("../config.txt");
+          cout<<"Configuration loaded successfully from file.\n";
+        }
+        catch(const std::runtime_error &r){
+          cout<<"Error: "<<r.what()<<"\n";
+        }
+        break;
+      }
+      case 3:{
+        if(!loan.isValid()){
+          cout<<"Invalid loan parameters. Please enter valid values.\n";
+        }
+        else{
+          loan.compute();
+          cout<<"EMI Computation completed successfully.\n";
+        }
+        break;
+      }
+      case 4:{
+        if(!loan.isValid()){
+          cout<<"Invalid loan parameters. Please enter valid values and compute EMI first.\n";
+        }
+        else{
+          cout<<"\n===== Loan EMI Details =====\n";
+          cout<<"Loan Amount: "<<loan.getAmount()<<"\n";
+          cout<<"Annual Interest Rate: "<<loan.getInterestRate()<<"%\n";
+          cout<<"Loan Tenure: "<<loan.getYears()<<" years\n";
+          cout<<"Monthly EMI: "<<loan.getEMI()<<"\n";
+          cout<<"Total Payment: "<<loan.getTotalPayment()<<"\n";
+          cout<<"Total Interest: "<<loan.getTotalInterest()<<"\n";
+          cout<<"=============================\n\n";
+        }
+        break;
+      }
+    }
+  }while(choice!=5);
 
-	return 0;
+  return 0;
 }
