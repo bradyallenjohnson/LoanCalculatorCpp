@@ -1,8 +1,16 @@
-*.[oa]
+# Build artifacts
+*.o
+*.exe
+calc
+
+# Backup files
 *~
-*.mk
-build/
-nbproject/
-.sconsign.dblite
-loanCalculator
-moc*.cc
+*.bak
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+*.idea/
