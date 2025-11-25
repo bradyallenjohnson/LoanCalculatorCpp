@@ -7,3 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Add the source directory
 add_subdirectory(src)
+
+# Enable testing
+enable_testing()
+add_subdirectory(test)
