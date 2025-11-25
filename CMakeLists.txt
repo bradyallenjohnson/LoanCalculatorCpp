@@ -1,17 +1,20 @@
 cmake_minimum_required(VERSION 3.10)
-
 project(LoanCalculator)
 
 set(CMAKE_CXX_STANDARD 17)
 
-# Build main executable
-add_executable(loan_app
-    main.cpp
+# =============================
+# Build main application
+# =============================
+add_executable(LoanCalculator
+    src/main.cpp
+    src/loan.cpp
+    src/utils.cpp
 )
 
-# -------------------------------
-# GoogleTest setup
-# -------------------------------
+# =============================
+# GoogleTest Setup
+# =============================
 include(FetchContent)
 
 FetchContent_Declare(
@@ -21,18 +24,17 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(googletest)
 
-# -------------------------------
-# Build Tests
-# -------------------------------
 enable_testing()
 
-add_executable(loan_tests
-    tests/test.cpp
+# =============================
+# Build Unit Tests
+# =============================
+add_executable(UnitTests
+    tests/test_loan.cpp
+    src/loan.cpp
+    src/utils.cpp
 )
 
-target_link_libraries(loan_tests
-    gtest
-    gtest_main
-)
+target_link_libraries(UnitTests gtest gtest_main)
 
-add_test(NAME loan_tests COMMAND loan_tests)
+add_test(NAME LoanTests COMMAND UnitTests)

@@ -8,8 +8,7 @@ void validate(long double n, const string& type)
 {
     if(n < 0)
     {
-        cout << "Invalid " << type << "! Program Terminated." << endl;
-        exit(1);
+       throw std::runtime_error("Invalid " + type + " provided!");
     }
 }
 
@@ -21,7 +20,6 @@ long double stringToLongDouble(const string& s)
     }
     catch(...)
     {
-        cout << "Invalid input! Program Terminated." << endl;
-        exit(1);
+        throw std::runtime_error("Invalid "+ s + " provided!");
     }
 }
