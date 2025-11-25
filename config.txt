@@ -1,0 +1,3 @@
+default_interest=12
+default_amount=100000
+default_tenure=360

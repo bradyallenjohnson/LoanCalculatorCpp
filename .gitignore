@@ -1,8 +1,21 @@
-*.[oa]
-*~
-*.mk
+# Build artifacts
+*.o
+*.obj
+calc
+*.exe
+
+# Temporary files
+*.log
+*.tmp
+*.cache
+
+# CMake build directories (if used)
 build/
-nbproject/
-.sconsign.dblite
-loanCalculator
-moc*.cc
+cmake-build-debug/
+cmake-build-release/
+
+# VS Code workspace settings
+.vscode/
+
+# Doxygen output
+docs/

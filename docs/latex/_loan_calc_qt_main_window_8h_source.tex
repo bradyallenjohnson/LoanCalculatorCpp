@@ -1,0 +1,99 @@
+\doxysection{Loan\+Calc\+Qt\+Main\+Window.\+h}
+\hypertarget{_loan_calc_qt_main_window_8h_source}{}\label{_loan_calc_qt_main_window_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#ifndef\ MAINWINDOW\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#define\ MAINWINDOW\_H}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <QtGui>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}LoanCalculator.h"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }LoanCalcQtMainWindow\ :\ \textcolor{keyword}{public}\ QMainWindow}
+\DoxyCodeLine{00009\ \{}
+\DoxyCodeLine{00010\ \ \ Q\_OBJECT}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ LoanCalcQtMainWindow(\mbox{\hyperlink{class_loan_calculator}{LoanCalculator}}\ *calculator);}
+\DoxyCodeLine{00014\ \ \ \string~LoanCalcQtMainWindow();}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{00017\ \ \ \textcolor{comment}{//\ Radio\ Button\ SLOTs}}
+\DoxyCodeLine{00018\ \ \ \textcolor{keywordtype}{void}\ pressedRadioMonthlyPayment();}
+\DoxyCodeLine{00019\ \ \ \textcolor{keywordtype}{void}\ pressedRadioAmount();}
+\DoxyCodeLine{00020\ \ \ \textcolor{keywordtype}{void}\ pressedRadioInterest();}
+\DoxyCodeLine{00021\ \ \ \textcolor{keywordtype}{void}\ pressedRadioNumPayments();}
+\DoxyCodeLine{00022\ \ \ \textcolor{keywordtype}{void}\ pressedRadioBalance();}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \textcolor{comment}{//\ Push\ Button\ SLOTs}}
+\DoxyCodeLine{00025\ \ \ \textcolor{keywordtype}{void}\ pressedButtonCalculate();}
+\DoxyCodeLine{00026\ \ \ \textcolor{keywordtype}{void}\ pressedButtonClearEntries();}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00029\ \ \ LoanCalcQtMainWindow();\ \textcolor{comment}{//\ Cant\ initialize\ default\ version}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \textcolor{keywordtype}{void}\ getInputFields();}
+\DoxyCodeLine{00032\ \ \ \textcolor{keywordtype}{void}\ enableFields(\textcolor{keywordtype}{bool}\ enableAmount,}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ enableInitialPayment,}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ enableLoanFee,}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ enableInterest,}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ enablePayment,}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ enableMonths);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ QWidget\ *createCalcTypeOptions();}
+\DoxyCodeLine{00040\ \ \ QWidget\ *createInputFields();}
+\DoxyCodeLine{00041\ \ \ QWidget\ *createCalcResults();}
+\DoxyCodeLine{00042\ \ \ QWidget\ *createButtons();}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{void}\ deleteCalcTypeOptions();}
+\DoxyCodeLine{00045\ \ \ \textcolor{keywordtype}{void}\ deleteInputFields();}
+\DoxyCodeLine{00046\ \ \ \textcolor{keywordtype}{void}\ deleteCalcResults();}
+\DoxyCodeLine{00047\ \ \ \textcolor{keywordtype}{void}\ deleteButtons();}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \mbox{\hyperlink{class_loan_calculator}{LoanCalculator}}\ *calculator\_;}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \textcolor{comment}{//\ Main\ window\ widgets}}
+\DoxyCodeLine{00052\ \ \ QWidget\ *mainWidget\_;}
+\DoxyCodeLine{00053\ \ \ QVBoxLayout\ *mainLayout\_;}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \textcolor{comment}{//\ Calculation\ type\ fields}}
+\DoxyCodeLine{00056\ \ \ QVBoxLayout\ *layoutVboxCalcType\_;}
+\DoxyCodeLine{00057\ \ \ QGroupBox\ *groupBoxCalcType\_;}
+\DoxyCodeLine{00058\ \ \ QRadioButton\ *radioMonthlyPayment\_;}
+\DoxyCodeLine{00059\ \ \ QRadioButton\ *radioAmount\_;}
+\DoxyCodeLine{00060\ \ \ QRadioButton\ *radioInterest\_;}
+\DoxyCodeLine{00061\ \ \ QRadioButton\ *radioNumPayments\_;}
+\DoxyCodeLine{00062\ \ \ QRadioButton\ *radioBalance\_;}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \textcolor{comment}{//\ Input\ fields}}
+\DoxyCodeLine{00065\ \ \ QGridLayout\ *layoutGridInputFields\_;}
+\DoxyCodeLine{00066\ \ \ QGroupBox\ *groupBoxInputFields\_;}
+\DoxyCodeLine{00067\ \ \ QLabel\ *labelAmount\_;}
+\DoxyCodeLine{00068\ \ \ QLabel\ *labelInitialPayment\_;}
+\DoxyCodeLine{00069\ \ \ QLabel\ *labelLoanFeePercent\_;}
+\DoxyCodeLine{00070\ \ \ QLabel\ *labelInterest\_;}
+\DoxyCodeLine{00071\ \ \ QLabel\ *labelPayment\_;}
+\DoxyCodeLine{00072\ \ \ QLabel\ *labelMonths\_;}
+\DoxyCodeLine{00073\ \ \ QLineEdit\ *lineEditAmount\_;}
+\DoxyCodeLine{00074\ \ \ QLineEdit\ *lineEditInitialPayment\_;}
+\DoxyCodeLine{00075\ \ \ QLineEdit\ *lineEditLoanFeePercent\_;}
+\DoxyCodeLine{00076\ \ \ QLineEdit\ *lineEditInterest\_;}
+\DoxyCodeLine{00077\ \ \ QLineEdit\ *lineEditPayment\_;}
+\DoxyCodeLine{00078\ \ \ QLineEdit\ *lineEditMonths\_;}
+\DoxyCodeLine{00079\ \ \ QDoubleValidator\ *doubleValidator\_;}
+\DoxyCodeLine{00080\ \ \ QIntValidator\ *intValidator\_;}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \textcolor{comment}{//\ Calulation\ Results}}
+\DoxyCodeLine{00083\ \ \ QVBoxLayout\ *layoutVboxCalcResults\_;}
+\DoxyCodeLine{00084\ \ \ QGroupBox\ *groupBoxCalcResults\_;}
+\DoxyCodeLine{00085\ \ \ QTextEdit\ *textEditCalcResults\_;}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \textcolor{comment}{//\ Buttons}}
+\DoxyCodeLine{00088\ \ \ QHBoxLayout\ *layoutHboxButtons\_;}
+\DoxyCodeLine{00089\ \ \ QGroupBox\ *groupBoxButtons\_;}
+\DoxyCodeLine{00090\ \ \ QPushButton\ *buttonCalculate\_;}
+\DoxyCodeLine{00091\ \ \ QPushButton\ *buttonClearEntries\_;}
+\DoxyCodeLine{00092\ \};}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
