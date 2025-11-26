@@ -1,0 +1,17 @@
+Project Name: Legacy Loan Calculator
+Version: 1.0
+Author: Vinod Kumar and Muhammad Samiullah
+Course: Intro to Software Engineering
+Instructor: Prof. M. Umer Haroon
+University: NUCES Peshawar Campus
+Date: 26-Nov-2025
+
+Source Directory: src/
+Test Directory: test/
+Documentation Directory: docs/
+Documentation Tool: Doxygen
+Output Files: LoanTest, REPORT.pdf
+Description: 
+This project is a simple legacy-style loan calculator implemented in C++. 
+It calculates EMI, total payment, and interest for a loan. 
+Includes input validation, bug fixes, and unit tests using Google Test.
