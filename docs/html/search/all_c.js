@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['generated_20documentation_0',['📚 Generated documentation',['../md_README.html#autotoc_md39',1,'']]],
+  ['generated_20documentation_0',['Generated documentation',['../md_README.html#autotoc_md39',1,'']]],
   ['getamount_1',['getAmount',['../classLoan.html#a1c910b1eaa031e72032f0b10828573d7',1,'Loan']]],
   ['getemi_2',['getEMI',['../classLoan.html#a9a7cdf2d04d74dce5c5f6b9ec0de1569',1,'Loan']]],
   ['getinterestrate_3',['getInterestRate',['../classLoan.html#a3c46170b29e62bf699e66aa5dafc8165',1,'Loan']]],

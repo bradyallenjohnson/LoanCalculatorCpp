@@ -27,11 +27,11 @@ var NAVTREE =
   [ "Loan EMI Calculator", "index.html", [
     [ "🏦 Loan EMI Calculator", "md_README.html", [
       [ "📋 Table of Contents", "md_README.html#autotoc_md1", null ],
-      [ "🎯 Overview", "md_README.html#autotoc_md3", null ],
-      [ "✨ Features", "md_README.html#autotoc_md5", null ],
+      [ "Overview", "md_README.html#autotoc_md3", null ],
+      [ "Features", "md_README.html#autotoc_md5", null ],
       [ "- <b>Built with CMake</b> - Easy build and dependency management", "md_README.html#autotoc_md6", null ],
-      [ "📁 Project Structure", "md_README.html#autotoc_md7", null ],
-      [ "🛠 What I Built &amp; Configured", "md_README.html#autotoc_md9", [
+      [ "Project Structure", "md_README.html#autotoc_md7", null ],
+      [ "What I Built &amp; Configured", "md_README.html#autotoc_md9", [
         [ "1. <b>Core Source Code (<span class=\"tt\">src/</span>)</b>", "md_README.html#autotoc_md10", [
           [ "'Loan.h' - The Header File", "md_README.html#autotoc_md11", null ],
           [ "'Loan.cpp' - The Implementation File", "md_README.html#autotoc_md12", null ],
@@ -49,21 +49,21 @@ var NAVTREE =
         [ "5. <b>Documentation (<span class=\"tt\">Doxyfile</span>)</b>", "md_README.html#autotoc_md21", null ],
         [ "6. Git Configuration (<span class=\"tt\">.gitignore</span>)", "md_README.html#autotoc_md22", null ]
       ] ],
-      [ "⚙️ Prerequisites", "md_README.html#autotoc_md24", null ],
-      [ "🏗 Building the Project", "md_README.html#autotoc_md26", [
+      [ "Prerequisites", "md_README.html#autotoc_md24", null ],
+      [ "Building the Project", "md_README.html#autotoc_md26", [
         [ "Step 5: Verify Build", "md_README.html#autotoc_md27", null ]
       ] ],
-      [ "▶️ Running the Application", "md_README.html#autotoc_md29", [
+      [ "Running the Application", "md_README.html#autotoc_md29", [
         [ "Sample Session", "md_README.html#autotoc_md30", null ]
       ] ],
-      [ "🧪 Running Tests", "md_README.html#autotoc_md32", [
+      [ "Running Tests", "md_README.html#autotoc_md32", [
         [ "Run All Tests", "md_README.html#autotoc_md33", null ],
         [ "Using CTest (Formatted Output)", "md_README.html#autotoc_md34", null ],
         [ "Run Specific Test", "md_README.html#autotoc_md35", null ],
         [ "List All Tests", "md_README.html#autotoc_md36", null ],
         [ "Expected Output", "md_README.html#autotoc_md37", null ]
       ] ],
-      [ "📚 Generated documentation", "md_README.html#autotoc_md39", null ]
+      [ "Generated documentation", "md_README.html#autotoc_md39", null ]
     ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],

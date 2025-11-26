@@ -10,6 +10,6 @@ var searchData=
   ['src_7',['1. &lt;b&gt;Core Source Code (&lt;span class=&quot;tt&quot;&gt;src/&lt;/span&gt;)&lt;/b&gt;',['../md_README.html#autotoc_md10',1,'']]],
   ['src_20cmakelists_20txt_8',['&lt;span class=&quot;tt&quot;&gt;src/CMakeLists.txt&lt;/span&gt;',['../md_README.html#autotoc_md18',1,'']]],
   ['step_205_3a_20verify_20build_9',['Step 5: Verify Build',['../md_README.html#autotoc_md27',1,'']]],
-  ['structure_10',['📁 Project Structure',['../md_README.html#autotoc_md7',1,'']]],
+  ['structure_10',['Project Structure',['../md_README.html#autotoc_md7',1,'']]],
   ['system_11',['3. &lt;b&gt;CMake Build System&lt;/b&gt;',['../md_README.html#autotoc_md16',1,'']]]
 ];

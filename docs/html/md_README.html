@@ -111,7 +111,7 @@ $(function(){initNavTree('md_README.html','',''); });
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-🎯 Overview</h1>
+Overview</h1>
 <p>This project calculates monthly EMI payments for loans based on:</p><ul>
 <li>Principal amount</li>
 <li>Annual interest rate</li>
@@ -120,7 +120,7 @@ $(function(){initNavTree('md_README.html','',''); });
 <p>It features a menu-driven interface, file based configuration loading, comprehensive unit tests and auto-generated documentation.</p>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
-✨ Features</h1>
+Features</h1>
 <ul>
 <li><b>Interactive Menu System</b> - Easy-to-use command-line interface</li>
 <li><b>Manual Input</b> - Enter loan details directly via console</li>
@@ -133,7 +133,7 @@ $(function(){initNavTree('md_README.html','',''); });
 <h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 - <b>Built with CMake</b> - Easy build and dependency management</h1>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
-📁 Project Structure</h1>
+Project Structure</h1>
 <div class="fragment"><div class="line"> /</div>
 <div class="line">├── CMakeLists.txt          # Root CMake configuration</div>
 <div class="line">├── config.txt              # Sample configuration file</div>
@@ -153,12 +153,12 @@ $(function(){initNavTree('md_README.html','',''); });
 <div class="line">│   │   └── loan_calculator # Compiled executable</div>
 <div class="line">│   └── test/</div>
 <div class="line">│       └── unit_test       # Test executable</div>
-<div class="line">└── docs/                   # Generated documentation (not in git)</div>
+<div class="line">└── docs/                   # Generated documentation</div>
 <div class="line">    └── html/</div>
 <div class="line">        └── index.html      # Documentation entry point</div>
 </div><!-- fragment --> <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
-🛠 What I Built &amp; Configured</h1>
+What I Built &amp; Configured</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 1. <b>Core Source Code (<span class="tt">src/</span>)</b></h2>
 <h3 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
@@ -274,7 +274,7 @@ Root <span class="tt">CMakeLists.txt</span></h3>
 </ul>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
-⚙️ Prerequisites</h1>
+Prerequisites</h1>
 <p>Before building, ensure you have: </p><div class="fragment"><div class="line"># On Arch Linux</div>
 <div class="line">sudo pacman -S cmake gcc gtest graphviz doxygen</div>
 <div class="line"> </div>
@@ -300,7 +300,7 @@ Root <span class="tt">CMakeLists.txt</span></h3>
 </div><!-- fragment --> </blockquote>
 <hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
-🏗 Building the Project</h1>
+Building the Project</h1>
 <ol type="1">
 <li>Clone the repository and navigate into it: <div class="fragment"><div class="line">git clone https://github.com/ramzanbhutto/legacy-calc-2009.git </div>
 <div class="line">cd legacy-calc-2009</div>
@@ -340,7 +340,7 @@ Step 5: Verify Build</h2>
 <div class="line">    └── unit_test          ✓ Test executable</div>
 </div><!-- fragment --><hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
-▶️ Running the Application</h1>
+Running the Application</h1>
 <p>From the <span class="tt">build</span> directory, run: </p><div class="fragment"><div class="line">./src/loan_calculator</div>
 </div><!-- fragment --> <blockquote class="doxtable">
 <p>Run from <span class="tt">build/</span> directory so the relative path <span class="tt">../config.txt</span> works correctly. This launches the menu-driven EMI calculator. </p>
@@ -401,7 +401,7 @@ Sample Session</h2>
 <div class="line">[ramzan@arch ~/legacy-calc-2009/build]$</div>
 </div><!-- fragment --><hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
-🧪 Running Tests</h1>
+Running Tests</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Run All Tests</h2>
 <div class="fragment"><div class="line">cd ~/legacy-calc-2009/build</div>
@@ -457,7 +457,7 @@ Expected Output</h2>
 <div class="line">[ramzan@arch ~/legacy-calc-2009/build]$</div>
 </div><!-- fragment --><hr  />
 <h1 class="doxsection"><a class="anchor" id="autotoc_md39"></a>
-📚 Generated documentation</h1>
+Generated documentation</h1>
 <p>To generate the documentation, run Doxygen from the root directory: </p><div class="fragment"><div class="line">doxygen Doxyfile</div>
 </div><!-- fragment --><p> This creates HTML documentation in <span class="tt">docs/html/index.html</span>. Open it in a web browser to explore: </p><div class="fragment"><div class="line">xdg-open docs/html/index.html  # Linux</div>
 <div class="line">open docs/html/index.html      # macOS</div>

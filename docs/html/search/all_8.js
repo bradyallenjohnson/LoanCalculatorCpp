@@ -10,7 +10,7 @@ var searchData=
   ['config_20txt_7',['4. &lt;b&gt;Configuration File (&lt;span class=&quot;tt&quot;&gt;config.txt&lt;/span&gt;)&lt;/b&gt;',['../md_README.html#autotoc_md20',1,'']]],
   ['configuration_20file_20config_20txt_8',['4. &lt;b&gt;Configuration File (&lt;span class=&quot;tt&quot;&gt;config.txt&lt;/span&gt;)&lt;/b&gt;',['../md_README.html#autotoc_md20',1,'']]],
   ['configuration_20gitignore_9',['6. Git Configuration (&lt;span class=&quot;tt&quot;&gt;.gitignore&lt;/span&gt;)',['../md_README.html#autotoc_md22',1,'']]],
-  ['configured_10',['🛠 What I Built &amp;amp; Configured',['../md_README.html#autotoc_md9',1,'']]],
+  ['configured_10',['What I Built &amp;amp; Configured',['../md_README.html#autotoc_md9',1,'']]],
   ['contents_11',['📋 Table of Contents',['../md_README.html#autotoc_md1',1,'']]],
   ['core_20source_20code_20src_12',['1. &lt;b&gt;Core Source Code (&lt;span class=&quot;tt&quot;&gt;src/&lt;/span&gt;)&lt;/b&gt;',['../md_README.html#autotoc_md10',1,'']]],
   ['cpp_20google_20test_20implementation_13',['&apos;unit_test.cpp&apos; - Google Test implementation',['../md_README.html#autotoc_md15',1,'']]],

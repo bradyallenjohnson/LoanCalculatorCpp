@@ -1,12 +1,12 @@
 var indexSectionsWithContent =
 {
-  0: "123456abcdefghilmoprstuvw▶⚙✨🎯🏗🏦📁📋📚🛠🧪",
+  0: "123456abcdefghilmoprstuvw🏦📋",
   1: "l",
   2: "lmru",
   3: "cgilmst",
   4: "dl",
   5: "l",
-  6: "123456abcdefghilmoprstuvw▶⚙✨🎯🏗🏦📁📋📚🛠🧪"
+  6: "123456abcdefghilmoprstuvw🏦📋"
 };
 
 var indexSectionNames =
