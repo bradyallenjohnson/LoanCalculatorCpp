@@ -27,21 +27,30 @@ Loan::Loan(){
  * @brief Set the loan amount
  */
 void Loan::setAmount(ld amount){
-  data["amount"] = amount;
+  if(amount < 0.0L || std::isnan(amount) || std::isinf(amount)){
+    throw std::invalid_argument("Amount cannot be negative");
+  }
+  data.at("amount") = amount;
 }
 
 /**
  * @brief Set the interest rate
  */
 void Loan::setInterestRate(ld rate){
-  data.at("interest_rate") = rate;
+  if(rate < 0.0L || std::isnan(rate) || std::isinf(rate)){
+    throw std::invalid_argument("Interest rate cannot be negative");
+  }
+  data["interest_rate"] = rate;
 }
 
 /**
  * @brief Set the loan duration in years
  */
 void Loan::setYears(ld years){
-  data["years"] = years;
+  if(years <= 0.0L || std::isnan(years) || std::isinf(years)){
+    throw std::invalid_argument("Years must be greater than zero");
+  }
+  data.at("years") = years;
 }
 
 /**

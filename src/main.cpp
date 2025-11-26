@@ -19,8 +19,24 @@ void menu(){
   cout<<"2. Load Config from File\n";
   cout<<"3. Compute EMI\n";
   cout<<"4. Show Results\n";
-  cout<<"5. Exit\n";
+  cout<<"5. Clear Screen\n";
+  cout<<"6. Exit\n";
   cout<<"=====================================================\n";
+}
+
+/**
+* @brief Displays the loan details
+* @param loan Loan object containing the details
+*/
+void details(const Loan &loan){
+  cout<<"\n===== Loan EMI Details =====\n";
+  cout<<"Loan Amount: "<<loan.getAmount()<<"\n";
+  cout<<"Annual Interest Rate: "<<loan.getInterestRate()<<"%\n";
+  cout<<"Loan Tenure: "<<loan.getYears()<<" years\n";
+  cout<<"Monthly EMI: "<<loan.getEMI()<<"\n";
+  cout<<"Total Payment: "<<loan.getTotalPayment()<<"\n";
+  cout<<"Total Interest: "<<loan.getTotalInterest()<<"\n";
+  cout<<"=============================\n\n";
 }
 
 /**
@@ -34,21 +50,34 @@ int main(){
   do{
     menu();
     cout<<"Enter your choice: ";
-    cin>>choice;
+    try{
+      cin>>choice;
+    }
+    catch(...){
+      cout<<"Invalid input. Please enter a number between 1 and 5.\n";
+      choice=0;
+    }
 
     switch(choice){
       case 1:{
+        
         ld amount, rate, years;
-        cout<<"Enter Loan Amount: ";
-        cin>>amount;
-        cout<<"Enter Annual Interest Rate (in %): ";
-        cin>>rate;
-        cout<<"Enter Loan Tenure (in years): ";
-        cin>>years;
+        try{
+          cout<<"Enter Loan Amount: ";
+          cin>>amount;
+          loan.setAmount(amount);
 
-        loan.setAmount(amount);
-        loan.setInterestRate(rate);
-        loan.setYears(years);
+          cout<<"Enter Annual Interest Rate (in %): ";
+          cin>>rate;
+          loan.setInterestRate(rate);
+
+          cout<<"Enter Loan Tenure (in years): ";
+          cin>>years;
+          loan.setYears(years);
+        }
+        catch(...){
+          cout<<"Invalid input. Please enter numeric values.\n";
+        }
         break;
       }
       case 2:{
@@ -76,19 +105,24 @@ int main(){
           cout<<"Invalid loan parameters. Please enter valid values and compute EMI first.\n";
         }
         else{
-          cout<<"\n===== Loan EMI Details =====\n";
-          cout<<"Loan Amount: "<<loan.getAmount()<<"\n";
-          cout<<"Annual Interest Rate: "<<loan.getInterestRate()<<"%\n";
-          cout<<"Loan Tenure: "<<loan.getYears()<<" years\n";
-          cout<<"Monthly EMI: "<<loan.getEMI()<<"\n";
-          cout<<"Total Payment: "<<loan.getTotalPayment()<<"\n";
-          cout<<"Total Interest: "<<loan.getTotalInterest()<<"\n";
-          cout<<"=============================\n\n";
-        }
+          details(loan);
+         }
+        break;
+      }
+      case 5:{
+        #ifdef _WIN32
+          system("cls");
+        #else
+          system("clear");
+        #endif
+        break;
+      }
+      case 6:{
+        cout<<"\nExiting the program. Goodbye!\n";
         break;
       }
     }
-  }while(choice!=5);
+  }while(choice!=6);
 
   return 0;
 }
