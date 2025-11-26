@@ -1,0 +1,8 @@
+# Loan Calculator Configuration
+
+mode=CP
+amount=100000
+InterestRate=12
+numPayments=360
+compoundingPeriods=12
+currency=PKR
