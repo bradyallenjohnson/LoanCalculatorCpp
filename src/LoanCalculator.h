@@ -39,6 +39,8 @@ P   	the amount of each equal payment
 */
 
 #include <string>
+#include <stdexcept>  // FIX: needed for validation exceptions
+#include <fstream>    // FIX: needed for config file support
 
 class LoanCalculator
 {
@@ -53,40 +55,67 @@ public:
   /**
    * Total loan amount A
    */
-  inline void setAmount(float A) { amount_ = A; amountSet_ = true; }
+  inline void setAmount(float A) {
+      if (A <= 0) throw std::invalid_argument("Loan amount must be positive");  // FIX
+      amount_ = A; 
+      amountSet_ = true; 
+  }
   inline float getAmount() const { return amount_; }
 
   /**
    * Initial down payment
    */
-  inline void setInitialPayment(float initialA)  { initialPayment_ = initialA; }
-  inline float getInitialPayment() const         { return initialPayment_; }
+  inline void setInitialPayment(float initialA)  { 
+      if (initialA < 0) throw std::invalid_argument("Initial payment cannot be negative"); // FIX
+      initialPayment_ = initialA; 
+  }
+  inline float getInitialPayment() const { return initialPayment_; }
 
   /**
    * Yearly interest rate i as in 6.75
-   * Internally .0675/12 will be used
-   * If 6.75 is passed to setInterest()
-   *    getInterest() will return 6.75
-   *    getPeriodicInterest() will return .0675/12.0
    */
-  void setInterest(float i) { interest_ = i; interestPeriodic_ = i/100.0/12.0; interestSet_ = true; }
+  void setInterest(float i) { 
+      if (i <= 0) throw std::invalid_argument("Interest rate must be positive"); // FIX
+      interest_ = i; 
+      interestPeriodic_ = i/100.0/12.0; 
+      interestSet_ = true; 
+  }
   inline float getInterest() const         { return interest_; }
   inline float getPeriodicInterest() const { return interestPeriodic_; }
 
-  void setPayment(float P)        { payment_ = P; paymentSet_ = true; }
+  void setPayment(float P) { 
+      if (P <= 0) throw std::invalid_argument("Monthly payment must be positive"); // FIX
+      payment_ = P; 
+      paymentSet_ = true; 
+  }
   inline float getPayment() const { return payment_; }
 
-  void setPeriodTotal(int N)        { periodTotal_ = N; periodTotalSet_ = true; }
-  inline int getPeriodTotal() const { return periodTotal_; }
+  // FIX: Use long double for periods to avoid overflow
+  void setPeriodTotal(long double N) {
+      if (N <= 0) throw std::invalid_argument("Total period must be positive");
+      periodTotal_ = N;
+      periodTotalSet_ = true;
+  }
+  inline long double getPeriodTotal() const { return periodTotal_; }
 
-  void setPeriodElapsed(int n)         { periodElapsed_ = n; periodElapsedSet_ = true; }
-  inline int getPeriodElapsed() const  { return periodElapsed_; }
+  void setPeriodElapsed(long double n) {
+      if (n < 0) throw std::invalid_argument("Elapsed period cannot be negative");
+      periodElapsed_ = n; 
+      periodElapsedSet_ = true; 
+  }
+  inline long double getPeriodElapsed() const { return periodElapsed_; }
 
-  inline void setOpeningFee(float fee) { openingFee_ = fee; }
+  inline void setOpeningFee(float fee) { 
+      if (fee < 0) throw std::invalid_argument("Opening fee cannot be negative"); // FIX
+      openingFee_ = fee; 
+  }
   inline float getOpeningFee() const   { return openingFee_; }
 
-  inline void setOpeningPercent(float percent) { openingPercent_ = percent; }
-  inline float getOpeningPercent() const       { return openingPercent_; }
+  inline void setOpeningPercent(float percent) { 
+      if (percent < 0) throw std::invalid_argument("Opening percent cannot be negative"); // FIX
+      openingPercent_ = percent; 
+  }
+  inline float getOpeningPercent() const { return openingPercent_; }
 
   inline void reset() {
     amount_ = initialPayment_ = interest_ = interestPeriodic_ = payment_ = openingFee_ = openingPercent_ = 0.0;
@@ -103,34 +132,34 @@ public:
   float calculateNumberPayments();
   float calculateLoanAmount();
   float calculateInterestRate();
-  // The effective interest rate, once fees have been applied
   float calculateEffectiveInterestRate();
 
   std::string toString();
 
+  // FIX: new method for reading config.txt
+  void loadConfig(const std::string& filename);
+
 private:
-  float amount_;        // loan amount
+  float amount_;
   bool amountSet_;
 
-  float initialPayment_;     // initial down payment
+  float initialPayment_;
 
-  float interest_;          // interest rate, something like 6.75
-  float interestPeriodic_;  // this will be .0675/12
+  float interest_;          
+  float interestPeriodic_;  
   bool interestSet_;
 
-  float payment_;       // payment amount
+  float payment_;       
   bool paymentSet_;
 
-  int periodTotal_;     // total payment periods
+  long double periodTotal_;      // FIX: was int
   bool periodTotalSet_;
 
-  int periodElapsed_;   // number of elapsed payment periods
+  long double periodElapsed_;    // FIX: was int
   bool periodElapsedSet_;
 
-  // These two are used if loans charge a fee opening fee or percentage
   float openingFee_;
   float openingPercent_;
-
 };
 
 #endif // LOANCALCULATOR_H_INCLUDED

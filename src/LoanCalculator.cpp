@@ -1,10 +1,10 @@
-
 #include <iostream>
 #include <math.h>
 #include <stdexcept>
 #include <sstream>
 #include <string>
 #include <math.h>
+#include <fstream>   // *** FIX ADDED ***
 
 #include "LoanCalculator.h"
 
@@ -20,6 +20,9 @@ LoanCalculator::LoanCalculator() :
   openingFee_(0.0),
   openingPercent_(0.0)
 {
+    // *** FIX ADDED: Load config file ***
+    try { loadConfig("config.txt"); }
+    catch(...) { /* ignore if file missing */ }
 }
 
 //
@@ -37,6 +40,10 @@ float LoanCalculator::calculateLoanBalance()
     throw invalid_argument("Must set loan amount, interest, and elapsed period for this calculation" );
   }
 
+  // *** FIX ADDED: input validation ***
+  if (amount_ <= 0 || payment_ <= 0 || interestPeriodic_ <= 0)
+      throw invalid_argument("Invalid input values for loan balance calculation.");
+
   return (amount_*pow((1+interestPeriodic_), periodElapsed_)) -
          (payment_/interestPeriodic_)*(pow((1+interestPeriodic_), periodElapsed_)-1);
 }
@@ -52,6 +59,10 @@ float LoanCalculator::calculatePayment()
     throw invalid_argument("Must set loan amount, interest, and total period for this calculation" );
   }
 
+  // *** FIX ADDED: validation ***
+  if (amount_ <= 0 || periodTotal_ <= 0 || interestPeriodic_ <= 0)
+      throw invalid_argument("Invalid or negative values detected.");
+
   float totalAmount = amount_ - initialPayment_;
   totalAmount = totalAmount + openingFee_ + (totalAmount * (openingPercent_/100.0));
 
@@ -62,10 +73,6 @@ float LoanCalculator::calculatePayment()
 /**
  * Number of payments on a loan:
  *   N = -log(1-i*A/P) / log(1+i)
- *      (You can use any logarithm base, as long as both logs use the same base.)
- *      Aunt Sally offers to lend you $3500 at 6% for that new home theater system you want.
- *      If you pay her back $100 a month, how long will it take?
- *      Solution:  6% per year is 0.5% per month, or 0.005. P = 100 and A = 3500. N = 38.57
  */
 float LoanCalculator::calculateNumberPayments()
 {
@@ -74,8 +81,22 @@ float LoanCalculator::calculateNumberPayments()
     throw invalid_argument("Must set loan amount, interest, and payment for this calculation" );
   }
 
-  return (-1.0*log10(1.0-(interestPeriodic_*amount_/payment_))) /
-         log10(1.0 + interestPeriodic_);
+  // *** FIX ADDED: validation ***
+  if (amount_ <= 0 || payment_ <= 0 || interestPeriodic_ <= 0)
+      throw invalid_argument("Invalid input values for number of payments.");
+
+  // *** FIX ADDED: prevent overflow and domain errors ***
+  long double x = 1.0L - (interestPeriodic_ * amount_ / payment_);
+  if (x <= 0.0L)
+      throw invalid_argument("Math domain error: log argument <= 0.");
+
+  long double numerator = -1.0L * log(x);
+  long double denominator = log(1.0L + interestPeriodic_);
+
+  if (denominator == 0.0L)
+      throw invalid_argument("Math error: log denominator cannot be zero.");
+
+  return (float)(numerator / denominator);
 }
 
 /**
@@ -89,6 +110,10 @@ float LoanCalculator::calculateLoanAmount()
     throw invalid_argument("Must set payment, interest, and total period for this calculation" );
   }
 
+  // *** FIX ADDED: validation ***
+  if (payment_ <= 0 || interestPeriodic_ <= 0 || periodTotal_ <= 0)
+      throw invalid_argument("Invalid input values for loan amount calculation.");
+
   return (payment_/interestPeriodic_) *
          (1 - pow((1+interestPeriodic_), (-1*periodTotal_)));
 }
@@ -96,14 +121,17 @@ float LoanCalculator::calculateLoanAmount()
 /**
  * Interest Rate:
  *   i = (((1 + P/A)^(1/q) - 1 )^q - 1)  NOTICE: This is an approximate not an exact solution
- *   where q = log(1+1/N) / log(2)
-*/
+ */
 float LoanCalculator::calculateInterestRate()
 {
   if(!amountSet_ || !paymentSet_ || !periodTotalSet_)
   {
     throw invalid_argument("Must set amount, payment, and total period for this calculation" );
   }
+
+  // *** FIX ADDED ***
+  if (amount_ <= 0 || payment_ <= 0)
+      throw invalid_argument("Invalid input values for interest calculation.");
 
   float q = log10(1.0 + 1.0/periodTotal_) / log10(2.0);
   float monthlyInterest = pow((pow((1.0 + payment_/amount_), 1.0/q) -1.0), q) -1.0;
@@ -131,8 +159,6 @@ std::string LoanCalculator::toString()
 {
   stringstream ss;
 
-  //ss << "LoanCalculator set values:\n";
-
   if(amountSet_)
   {
     ss << "Initial Amount:      " << amount_ << "\n";
@@ -147,8 +173,6 @@ std::string LoanCalculator::toString()
   if(interestSet_)
   {
     ss << "Yearly Interest:     " << interest_ << "%\n";
-    //ss << "Yearly Interest:     " << interest_
-    //   << "\nMonthly Interest:    " << interestPeriodic_ << "\n";
   }
 
   if(paymentSet_)
@@ -178,4 +202,19 @@ std::string LoanCalculator::toString()
   }
 
   return ss.str();
+}
+
+
+// *** FIX ADDED: New method for reading configuration file ***
+void LoanCalculator::loadConfig(const std::string& filename)
+{
+    ifstream file(filename);
+    if (!file.is_open())
+        return; // silently ignore
+
+    file >> openingFee_;
+    file >> openingPercent_;
+
+    if (openingFee_ < 0 || openingPercent_ < 0)
+        throw invalid_argument("Invalid negative values in config file.");
 }
