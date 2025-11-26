@@ -1,0 +1,46 @@
+\doxysection{src/main.cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{src/main.cpp@{src/main.cpp}}
+
+
+Entry point for the Legacy \doxylink{class_loan}{Loan} Calculator application.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include "{}Loan.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Main function of the \doxylink{class_loan}{Loan} Calculator. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Entry point for the Legacy \doxylink{class_loan}{Loan} Calculator application. 
+
+This file handles user input, initializes the \doxylink{class_loan}{Loan} object, validates parameters, performs calculations, and displays results. 
+
+\label{doc-func-members}
+\Hypertarget{main_8cpp_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+int main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Main function of the \doxylink{class_loan}{Loan} Calculator. 
+
+Prompts the user for loan amount, interest rate, and tenure. If values are skipped, defaults are read from config.\+txt. Validates inputs, performs calculations, and prints results.
+
+\begin{DoxyReturn}{Returns}
+int Returns 0 on success, 1 if invalid input is detected. 
+\end{DoxyReturn}
+Read default values from config.\+txt if skipped
+
+Validate inputs
+
+Perform calculations
+
+Format output

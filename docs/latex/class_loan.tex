@@ -1,0 +1,291 @@
+\doxysection{Loan Class Reference}
+\hypertarget{class_loan}{}\label{class_loan}\index{Loan@{Loan}}
+
+
+Represents a loan with amount, interest rate, and tenure.  
+
+
+
+
+{\ttfamily \#include $<$Loan.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_loan_a6b4ec6d05845b4e44cb4648087282e42}{Loan}} (long double amount=0.\+0L, long double rate=0.\+0L, long double years=0.\+0L)
+\begin{DoxyCompactList}\small\item\em Construct a new \doxylink{class_loan}{Loan} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_loan_aefaa010e22a4a9448dbc4f0225714ff2}{read\+Config}} (const std\+::string \&filename)
+\begin{DoxyCompactList}\small\item\em Read default values from a configuration file. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_loan_aa5395fe3e2269be3514d30971b7c851b}{is\+Valid}} () const
+\begin{DoxyCompactList}\small\item\em Validate loan parameters. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_loan_afb105f2d1600c29283282c8e91f7d611}{calculate}} (long double \&total\+\_\+amount, long double \&total\+\_\+interest, long double \&monthly\+\_\+amount) const
+\begin{DoxyCompactList}\small\item\em Perform loan calculations. \end{DoxyCompactList}\item 
+long double \mbox{\hyperlink{class_loan_a5b47f64cbd8a240a32779f9efa678617}{get\+Amount}} () const
+\begin{DoxyCompactList}\small\item\em Get the loan amount. \end{DoxyCompactList}\item 
+long double \mbox{\hyperlink{class_loan_a21aeef70e0f4b7413fea9fb16a70106f}{get\+Rate}} () const
+\begin{DoxyCompactList}\small\item\em Get the interest rate. \end{DoxyCompactList}\item 
+long double \mbox{\hyperlink{class_loan_a2db6c3af2b734e4e959b27524e163ef6}{get\+Years}} () const
+\begin{DoxyCompactList}\small\item\em Get the loan tenure. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_loan_a528ad404675d3e0923da0308f1e500d9}{set\+Amount}} (long double amount)
+\begin{DoxyCompactList}\small\item\em Set the loan amount. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_loan_a9c44acf9676233ffb1727034d63263f8}{set\+Rate}} (long double rate)
+\begin{DoxyCompactList}\small\item\em Set the interest rate. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_loan_a7b2635a28259e6ae4c2d1a59c0b6a129}{set\+Years}} (long double years)
+\begin{DoxyCompactList}\small\item\em Set the loan tenure. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+long double \mbox{\hyperlink{class_loan_af280fdccd39c082f19d9ce76681b5e00}{loan\+\_\+amount}}
+\begin{DoxyCompactList}\small\item\em Principal loan amount. \end{DoxyCompactList}\item 
+long double \mbox{\hyperlink{class_loan_af9d0eaedea7a4e81b7ce0bffa70c551e}{interest\+\_\+rate}}
+\begin{DoxyCompactList}\small\item\em Annual interest rate in percentage. \end{DoxyCompactList}\item 
+long double \mbox{\hyperlink{class_loan_ac4bb3cd82507349c1875adc8040b9e2a}{number\+\_\+of\+\_\+years}}
+\begin{DoxyCompactList}\small\item\em \doxylink{class_loan}{Loan} tenure in years. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a loan with amount, interest rate, and tenure. 
+
+This class provides methods to read loan parameters from a config file, validate them, and perform EMI calculations including total amount, total interest, and monthly installment. 
+
+\label{doc-constructors}
+\Hypertarget{class_loan_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_loan_a6b4ec6d05845b4e44cb4648087282e42}\index{Loan@{Loan}!Loan@{Loan}}
+\index{Loan@{Loan}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{Loan()}{Loan()}}
+{\footnotesize\ttfamily \label{class_loan_a6b4ec6d05845b4e44cb4648087282e42} 
+Loan\+::\+Loan (\begin{DoxyParamCaption}\item[{long double}]{amount}{ = {\ttfamily 0.0L}, }\item[{long double}]{rate}{ = {\ttfamily 0.0L}, }\item[{long double}]{years}{ = {\ttfamily 0.0L}}\end{DoxyParamCaption})}
+
+
+
+Construct a new \doxylink{class_loan}{Loan} object. 
+
+Constructs a \doxylink{class_loan}{Loan} object with given parameters.
+
+
+\begin{DoxyParams}{Parameters}
+{\em amount} & \doxylink{class_loan}{Loan} principal (defaults to 0.\+0 if skipped) \\
+\hline
+{\em rate} & Annual interest rate (\%) (defaults to 0.\+0 if skipped) \\
+\hline
+{\em years} & \doxylink{class_loan}{Loan} tenure in years (defaults to 0.\+0 if skipped)\\
+\hline
+{\em amount} & \doxylink{class_loan}{Loan} principal \\
+\hline
+{\em rate} & Annual interest rate (\%) \\
+\hline
+{\em years} & \doxylink{class_loan}{Loan} tenure in years \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_loan_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_loan_afb105f2d1600c29283282c8e91f7d611}\index{Loan@{Loan}!calculate@{calculate}}
+\index{calculate@{calculate}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{calculate()}{calculate()}}
+{\footnotesize\ttfamily \label{class_loan_afb105f2d1600c29283282c8e91f7d611} 
+void Loan\+::calculate (\begin{DoxyParamCaption}\item[{long double \&}]{total\+\_\+amount}{, }\item[{long double \&}]{total\+\_\+interest}{, }\item[{long double \&}]{monthly\+\_\+amount}{}\end{DoxyParamCaption}) const}
+
+
+
+Perform loan calculations. 
+
+Performs loan calculations.
+
+Computes total payable amount, total interest, and monthly installment.
+
+
+\begin{DoxyParams}{Parameters}
+{\em total\+\_\+amount} & Output total amount payable over the loan tenure. \\
+\hline
+{\em total\+\_\+interest} & Output total interest payable. \\
+\hline
+{\em monthly\+\_\+amount} & Output monthly installment amount.\\
+\hline
+\end{DoxyParams}
+Computes total payable amount, total interest, and monthly installment.
+
+
+\begin{DoxyParams}{Parameters}
+{\em total\+\_\+amount} & Output total amount payable \\
+\hline
+{\em total\+\_\+interest} & Output total interest payable \\
+\hline
+{\em monthly\+\_\+amount} & Output monthly installment \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_loan_a5b47f64cbd8a240a32779f9efa678617}\index{Loan@{Loan}!getAmount@{getAmount}}
+\index{getAmount@{getAmount}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{getAmount()}{getAmount()}}
+{\footnotesize\ttfamily \label{class_loan_a5b47f64cbd8a240a32779f9efa678617} 
+long double Loan\+::get\+Amount (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get the loan amount. 
+
+\begin{DoxyReturn}{Returns}
+\doxylink{class_loan}{Loan} principal. 
+\end{DoxyReturn}
+\Hypertarget{class_loan_a21aeef70e0f4b7413fea9fb16a70106f}\index{Loan@{Loan}!getRate@{getRate}}
+\index{getRate@{getRate}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{getRate()}{getRate()}}
+{\footnotesize\ttfamily \label{class_loan_a21aeef70e0f4b7413fea9fb16a70106f} 
+long double Loan\+::get\+Rate (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get the interest rate. 
+
+\begin{DoxyReturn}{Returns}
+Annual interest rate (\%). 
+\end{DoxyReturn}
+\Hypertarget{class_loan_a2db6c3af2b734e4e959b27524e163ef6}\index{Loan@{Loan}!getYears@{getYears}}
+\index{getYears@{getYears}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{getYears()}{getYears()}}
+{\footnotesize\ttfamily \label{class_loan_a2db6c3af2b734e4e959b27524e163ef6} 
+long double Loan\+::get\+Years (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Get the loan tenure. 
+
+\begin{DoxyReturn}{Returns}
+Number of years. 
+\end{DoxyReturn}
+\Hypertarget{class_loan_aa5395fe3e2269be3514d30971b7c851b}\index{Loan@{Loan}!isValid@{isValid}}
+\index{isValid@{isValid}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{isValid()}{isValid()}}
+{\footnotesize\ttfamily \label{class_loan_aa5395fe3e2269be3514d30971b7c851b} 
+bool Loan\+::is\+Valid (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Validate loan parameters. 
+
+Validates loan parameters.
+
+\begin{DoxyReturn}{Returns}
+true if loan\+\_\+amount \texorpdfstring{$>$}{>} 0, interest\+\_\+rate \texorpdfstring{$>$}{>}= 0, and number\+\_\+of\+\_\+years \texorpdfstring{$>$}{>} 0. 
+
+false otherwise.
+
+true if loan\+\_\+amount \texorpdfstring{$>$}{>} 0, interest\+\_\+rate \texorpdfstring{$>$}{>}= 0, and number\+\_\+of\+\_\+years \texorpdfstring{$>$}{>} 0 
+
+false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_loan_aefaa010e22a4a9448dbc4f0225714ff2}\index{Loan@{Loan}!readConfig@{readConfig}}
+\index{readConfig@{readConfig}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{readConfig()}{readConfig()}}
+{\footnotesize\ttfamily \label{class_loan_aefaa010e22a4a9448dbc4f0225714ff2} 
+void Loan\+::read\+Config (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename}{}\end{DoxyParamCaption})}
+
+
+
+Read default values from a configuration file. 
+
+Reads default loan values from a configuration file.
+
+If the user skips inputs (amount \texorpdfstring{$<$}{<}= 0, rate \texorpdfstring{$<$}{<} 0, years \texorpdfstring{$<$}{<}= 0), values are loaded from the given config file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Path to the configuration file (e.\+g., "{}config.\+txt"{}).\\
+\hline
+\end{DoxyParams}
+If user input is skipped (amount \texorpdfstring{$<$}{<}= 0, rate \texorpdfstring{$<$}{<} 0, years \texorpdfstring{$<$}{<}= 0), values are loaded from the config file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & Path to configuration file (e.\+g., "{}config.\+txt"{}). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_loan_a528ad404675d3e0923da0308f1e500d9}\index{Loan@{Loan}!setAmount@{setAmount}}
+\index{setAmount@{setAmount}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{setAmount()}{setAmount()}}
+{\footnotesize\ttfamily \label{class_loan_a528ad404675d3e0923da0308f1e500d9} 
+void Loan\+::set\+Amount (\begin{DoxyParamCaption}\item[{long double}]{amount}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Set the loan amount. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em amount} & New loan principal. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_loan_a9c44acf9676233ffb1727034d63263f8}\index{Loan@{Loan}!setRate@{setRate}}
+\index{setRate@{setRate}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{setRate()}{setRate()}}
+{\footnotesize\ttfamily \label{class_loan_a9c44acf9676233ffb1727034d63263f8} 
+void Loan\+::set\+Rate (\begin{DoxyParamCaption}\item[{long double}]{rate}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Set the interest rate. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rate} & New annual interest rate (\%). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_loan_a7b2635a28259e6ae4c2d1a59c0b6a129}\index{Loan@{Loan}!setYears@{setYears}}
+\index{setYears@{setYears}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{setYears()}{setYears()}}
+{\footnotesize\ttfamily \label{class_loan_a7b2635a28259e6ae4c2d1a59c0b6a129} 
+void Loan\+::set\+Years (\begin{DoxyParamCaption}\item[{long double}]{years}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Set the loan tenure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em years} & New number of years. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-variable-members}
+\Hypertarget{class_loan_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_loan_af9d0eaedea7a4e81b7ce0bffa70c551e}\index{Loan@{Loan}!interest\_rate@{interest\_rate}}
+\index{interest\_rate@{interest\_rate}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{interest\_rate}{interest\_rate}}
+{\footnotesize\ttfamily \label{class_loan_af9d0eaedea7a4e81b7ce0bffa70c551e} 
+long double Loan\+::interest\+\_\+rate\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Annual interest rate in percentage. 
+
+\Hypertarget{class_loan_af280fdccd39c082f19d9ce76681b5e00}\index{Loan@{Loan}!loan\_amount@{loan\_amount}}
+\index{loan\_amount@{loan\_amount}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{loan\_amount}{loan\_amount}}
+{\footnotesize\ttfamily \label{class_loan_af280fdccd39c082f19d9ce76681b5e00} 
+long double Loan\+::loan\+\_\+amount\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Principal loan amount. 
+
+\Hypertarget{class_loan_ac4bb3cd82507349c1875adc8040b9e2a}\index{Loan@{Loan}!number\_of\_years@{number\_of\_years}}
+\index{number\_of\_years@{number\_of\_years}!Loan@{Loan}}
+\doxysubsubsection{\texorpdfstring{number\_of\_years}{number\_of\_years}}
+{\footnotesize\ttfamily \label{class_loan_ac4bb3cd82507349c1875adc8040b9e2a} 
+long double Loan\+::number\+\_\+of\+\_\+years\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxylink{class_loan}{Loan} tenure in years. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{_loan_8h}{Loan.\+h}}\item 
+src/\mbox{\hyperlink{_loan_8cpp}{Loan.\+cpp}}\end{DoxyCompactItemize}

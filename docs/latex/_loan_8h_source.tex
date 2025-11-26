@@ -1,0 +1,42 @@
+\doxysection{Loan.\+h}
+\hypertarget{_loan_8h_source}{}\label{_loan_8h_source}\index{src/Loan.h@{src/Loan.h}}
+\mbox{\hyperlink{_loan_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ LOAN\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ LOAN\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_loan_a6b4ec6d05845b4e44cb4648087282e42}{Loan}}\ \{}
+\DoxyCodeLine{00015\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_loan_af280fdccd39c082f19d9ce76681b5e00}{loan\_amount}};\ \ \ \ \ \ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_loan_af9d0eaedea7a4e81b7ce0bffa70c551e}{interest\_rate}};\ \ \ \ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_loan_ac4bb3cd82507349c1875adc8040b9e2a}{number\_of\_years}};\ \ }
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{class_loan_a6b4ec6d05845b4e44cb4648087282e42}{Loan}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ amount\ =\ 0.0L,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ rate\ =\ 0.0L,\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ years\ =\ 0.0L);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_loan_aefaa010e22a4a9448dbc4f0225714ff2}{readConfig}}(\textcolor{keyword}{const}\ std::string\&\ filename);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_loan_aa5395fe3e2269be3514d30971b7c851b}{isValid}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_loan_afb105f2d1600c29283282c8e91f7d611}{calculate}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\&\ total\_amount,}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\&\ total\_interest,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\&\ monthly\_amount)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_loan_a5b47f64cbd8a240a32779f9efa678617}{getAmount}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_loan_af280fdccd39c082f19d9ce76681b5e00}{loan\_amount}};\ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_loan_a21aeef70e0f4b7413fea9fb16a70106f}{getRate}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_loan_af9d0eaedea7a4e81b7ce0bffa70c551e}{interest\_rate}};\ \}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_loan_a2db6c3af2b734e4e959b27524e163ef6}{getYears}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_loan_ac4bb3cd82507349c1875adc8040b9e2a}{number\_of\_years}};\ \}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_loan_a528ad404675d3e0923da0308f1e500d9}{setAmount}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ amount)\ \{\ \mbox{\hyperlink{class_loan_af280fdccd39c082f19d9ce76681b5e00}{loan\_amount}}\ =\ amount;\ \}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_loan_a9c44acf9676233ffb1727034d63263f8}{setRate}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ rate)\ \{\ \mbox{\hyperlink{class_loan_af9d0eaedea7a4e81b7ce0bffa70c551e}{interest\_rate}}\ =\ rate;\ \}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_loan_a7b2635a28259e6ae4c2d1a59c0b6a129}{setYears}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{double}\ years)\ \{\ \mbox{\hyperlink{class_loan_ac4bb3cd82507349c1875adc8040b9e2a}{number\_of\_years}}\ =\ years;\ \}}
+\DoxyCodeLine{00094\ \};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
