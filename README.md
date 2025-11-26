@@ -17,7 +17,7 @@ A comprehensive C++ loan calculator that computes Equated Monthly Installments (
 
 ---
 
-## 🎯 Overview
+## Overview
 
 This project calculates monthly EMI payments for loans based on:
 - Principal amount
@@ -28,7 +28,7 @@ It features a menu-driven interface, file based configuration loading, comprehen
 
 ---
 
-## ✨ Features
+## Features
 
 - **Interactive Menu System** - Easy-to-use command-line interface
 - **Manual Input** - Enter loan details directly via console
@@ -40,7 +40,7 @@ It features a menu-driven interface, file based configuration loading, comprehen
 - **Built with CMake** - Easy build and dependency management
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```LoanEMICalculator/
 ├── CMakeLists.txt          # Root CMake configuration
@@ -61,13 +61,13 @@ It features a menu-driven interface, file based configuration loading, comprehen
 │   │   └── loan_calculator # Compiled executable
 │   └── test/
 │       └── unit_test       # Test executable
-└── docs/                   # Generated documentation (not in git)
+└── docs/                   # Generated documentation
     └── html/
         └── index.html      # Documentation entry point
 ```
 ---
 
-## 🛠 What I Built & Configured
+## What I Built & Configured
 
 ### 1. **Core Source Code (`src/`)**
 
@@ -167,7 +167,7 @@ years = 5
 
 ---
 
-## ⚙️ Prerequisites 
+## Prerequisites 
 Before building, ensure you have:
 ```bash
 # On Arch Linux
@@ -199,7 +199,7 @@ brew install cmake googletest graphviz doxygen
 
 ---
 
-## 🏗 Building the Project 
+## Building the Project 
 1. Clone the repository and navigate into it:
 ```bash
 git clone https://github.com/ramzanbhutto/legacy-calc-2009.git 
@@ -246,7 +246,7 @@ build/
 
 ---
 
-## ▶️ Running the Application
+## Running the Application
 From the `build` directory, run:
 ```bash
 ./src/loan_calculator
@@ -313,7 +313,7 @@ Enter your choice: 5
 
 ---
 
-## 🧪 Running Tests
+## Running Tests
 
 ### Run All Tests
 ```bash
@@ -381,7 +381,7 @@ Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_
 
 ---
 
-## 📚 Generated documentation
+## Generated documentation
 To generate the documentation, run Doxygen from the root directory:
 ```bash
 doxygen Doxyfile
