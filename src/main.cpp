@@ -1,26 +1,47 @@
-#include<iostream>
+#include <iostream>
+#include "Loan.h"
+using namespace std ;
 
-using namespace std;
+int main() {
+	
+    long double amount = 0.0L, rate = 0.0L, years = 0.0L ;
 
-int main(){
-    double loan_amount,interest_rate,number_of_years,total_amount,monthly_amount;
+    cout << "\n Enter the loan amount (or 0 to skip): ";
+    cin >> amount ;
 
-	cout<<"Enter the loan amount: ";
-	cin>>loan_amount;
-	cout<<endl;
-	cout<<"Enter the interest rate: ";
-	cin>>interest_rate;
-	cout<<endl;
-	cout<<"The number of years: ";
-	cin>>number_of_years;
-	cout<<endl;
+    cout << " Enter the interest rate (%) (or -1 to skip): ";
+    cin >> rate ;
 
-	total_amount=(number_of_years*loan_amount)+(number_of_years*loan_amount*(interest_rate/100.00));
-	monthly_amount=total_amount/(number_of_years*12);
+    cout << " Enter the number of years (or 0 to skip): ";
+    cin >> years ;
 
-	cout<<"Total amount to be paid: "<<total_amount<<endl;
-	cout<<"Total interest: "<<total_amount-(number_of_years*loan_amount)<<endl;
-	cout<<"Monthly amount to be paid: "<<monthly_amount<<endl;
+    Loan loan (amount, rate, years);
 
-	return 0;
+    // Read default values from config.txt if skipped
+    
+    loan.readConfig ("config.txt") ;
+
+    // Validating inputs
+    
+    if (!loan.isValid()) {
+    	
+        cerr << "\n Error: Invalid input values." << endl ;
+        return 1 ;
+    }
+
+    // Performing calculations
+    
+    long double total_amount, total_interest, monthly_amount ;
+    loan.calculate (total_amount, total_interest, monthly_amount) ;
+
+    // Fix formatting
+    
+    cout.setf (ios::fixed) ;
+    cout.precision (2) ;
+
+    cout << "\n Total amount to be paid: "   << total_amount ;
+    cout << "\n Total interest: "            << total_interest ;
+    cout << "\n Monthly amount to be paid: " << monthly_amount << endl ;
+
+    return 0;
 }
