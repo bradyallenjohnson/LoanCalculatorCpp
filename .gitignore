@@ -1,8 +1,23 @@
-*.[oa]
-*~
-*.mk
+# Executables
+m
+test_emi
+*.exe
+
+# Object files
+*.o
+*.obj
+
+# Build directories
 build/
-nbproject/
-.sconsign.dblite
-loanCalculator
-moc*.cc
+bin/
+
+# Environment files
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
