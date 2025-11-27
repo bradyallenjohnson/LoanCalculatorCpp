@@ -127,7 +127,7 @@ Created 13 comprehensive tests covering:
 - Defined the library target for the source files
 - Set include directories
 
-#### `test/CMakeLists.txt
+#### `test/CMakeLists.txt`
 - Finds and links Google Test library
 - Defines the test executable and links it to the source library
 - Includes CTest for running Tests
