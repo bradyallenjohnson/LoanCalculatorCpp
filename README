@@ -5,6 +5,8 @@ Can be compiled with either make or SCons as follows:
 -- OR --
 # scons
 
+this is a change
+
 Build and run instructions: 
 g++ -std=c++11 main.cpp -o calc
 ./calc --> (arguments taken from config file)
