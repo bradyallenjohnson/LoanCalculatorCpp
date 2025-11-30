@@ -1,0 +1,9 @@
+<map id="Loan::loadConfig" name="Loan::loadConfig">
+<area shape="rect" id="Node000001" title="Load loan parameters from file." alt="" coords="5,57,135,85"/>
+<area shape="rect" id="Node000002" href="$classLoan.html#aaf27cbf08bf0e53216fd2c88f88190a3" title="Set Loan Amount." alt="" coords="197,5,328,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,54,196,36,192,39,125,59"/>
+<area shape="rect" id="Node000003" href="$classLoan.html#ac719aba1f585c3a8e3a0ced87ab14ccd" title="Set Interest Rate." alt="" coords="183,57,343,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="135,69,170,70,165,72,136,74"/>
+<area shape="rect" id="Node000004" href="$classLoan.html#a5d3c694bd91ca4e0cbcdedbec12822ef" title="Set Loan Duration." alt="" coords="206,109,320,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="125,83,197,104,192,106,124,88"/>
+</map>

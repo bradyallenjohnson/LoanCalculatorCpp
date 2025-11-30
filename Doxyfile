@@ -1,0 +1,25 @@
+# Project Info
+PROJECT_NAME           = "Loan EMI Calculator"
+PROJECT_BRIEF          = "C++ Loan Calculator with CMake and Google Test"
+AUTHOR                = "Muhammad Ramzan"
+OUTPUT_DIRECTORY       = docs
+
+# What to document
+INPUT                  = src test README.md
+RECURSIVE              = YES
+EXCLUDE                = build QT_Legacy docs
+
+# Extract everything
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+
+# Generate HTML only
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+
+# Enable diagrams
+HAVE_DOT               = YES
+CLASS_DIAGRAMS         = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES

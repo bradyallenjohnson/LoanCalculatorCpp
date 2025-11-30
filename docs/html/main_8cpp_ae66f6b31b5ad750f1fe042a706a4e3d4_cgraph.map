@@ -1,0 +1,34 @@
+<map id="main" name="main">
+<area shape="rect" id="Node000001" title="Main function to run the Loan EMI Calculator program." alt="" coords="5,293,60,321"/>
+<area shape="rect" id="Node000002" href="$classLoan.html#ad598186fea5c6a0e86d9b9e7f4923b44" title="Compute EMI and results." alt="" coords="114,111,231,138"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="34,292,56,225,77,185,106,149,114,145,111,149,110,153,82,188,61,227,39,294"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#af91eb013f79850285b86a874ad1aac90" title="Displays the loan details." alt="" coords="140,163,205,190"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="39,292,65,249,84,225,106,204,128,192,125,196,109,208,88,229,69,252,44,294"/>
+<area shape="rect" id="Node000010" href="$classLoan.html#aa5395fe3e2269be3514d30971b7c851b" title="Validate loan parameters." alt="" coords="121,217,224,245"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="55,291,106,261,130,250,127,254,109,265,59,295"/>
+<area shape="rect" id="Node000011" href="$classLoan.html#a4792120401536f1ead9fbeb450bbc251" title="Load loan parameters from file." alt="" coords="108,319,237,346"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="59,310,95,316,90,320,61,315"/>
+<area shape="rect" id="Node000012" href="$classLoan.html#aaf27cbf08bf0e53216fd2c88f88190a3" title="Set Loan Amount." alt="" coords="304,317,435,345"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="59,303,139,301,237,305,291,313,286,315,237,310,139,306,61,308"/>
+<area shape="rect" id="Node000013" href="$classLoan.html#ac719aba1f585c3a8e3a0ced87ab14ccd" title="Set Interest Rate." alt="" coords="290,369,450,397"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="49,319,77,339,109,355,149,367,192,376,276,384,271,386,191,381,148,373,107,360,74,343,50,324"/>
+<area shape="rect" id="Node000014" href="$classLoan.html#a5d3c694bd91ca4e0cbcdedbec12822ef" title="Set Loan Duration." alt="" coords="312,421,427,449"/>
+<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="42,319,71,354,88,372,109,386,155,406,204,420,253,428,299,434,294,435,252,433,203,425,153,411,106,391,85,376,67,358,42,324"/>
+<area shape="rect" id="Node000015" href="$main_8cpp.html#a2a0e843767aeea4f433a28b9c54f573a" title="Displays the menu options." alt="" coords="143,471,202,498"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="39,319,64,382,84,418,110,451,132,468,126,468,106,454,79,421,59,384,37,324"/>
+<area shape="rect" id="Node000004" href="$classLoan.html#a1c910b1eaa031e72032f0b10828573d7" title="Get Loan Amount." alt="" coords="304,161,436,189"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="204,174,290,174,286,177,206,179"/>
+<area shape="rect" id="Node000005" href="$classLoan.html#a9a7cdf2d04d74dce5c5f6b9ec0de1569" title="Get monthly EMI." alt="" coords="317,213,422,241"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="205,182,304,209,300,211,206,187"/>
+<area shape="rect" id="Node000006" href="$classLoan.html#a3c46170b29e62bf699e66aa5dafc8165" title="Get Interest Rate." alt="" coords="289,265,450,293"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="205,186,239,204,253,216,263,228,272,239,286,250,300,259,295,259,284,255,268,243,259,231,249,220,235,208,205,191"/>
+<area shape="rect" id="Node000007" href="$classLoan.html#aa0be1157a0115249469ef4893e8d1198" title="Get Total Interest." alt="" coords="288,5,451,33"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="204,166,221,158,235,148,246,135,252,123,258,97,264,70,271,57,283,44,293,39,289,43,287,48,276,60,269,72,263,98,257,124,250,138,239,152,223,163,207,170"/>
+<area shape="rect" id="Node000008" href="$classLoan.html#a49a01ed629925fce28f78fcfaf780723" title="Get Total Payment." alt="" coords="285,57,454,85"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="204,164,235,148,250,135,259,122,268,109,283,96,298,90,294,93,287,100,272,112,263,125,254,138,239,152,207,168"/>
+<area shape="rect" id="Node000009" href="$classLoan.html#a37cc372ca04f7cbfaa844416caba0b60" title="Get Loan Duration." alt="" coords="312,109,427,137"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="204,165,303,140,299,143,207,170"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="237,329,291,331,286,333,238,335"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="229,344,301,364,296,366,229,350"/>
+<area shape="poly" id="edge13_Node000011_Node000014" title=" " alt="" coords="192,344,234,375,286,406,304,416,299,416,284,411,231,380,191,349"/>
+</map>

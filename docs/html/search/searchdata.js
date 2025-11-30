@@ -1,0 +1,33 @@
+var indexSectionsWithContent =
+{
+  0: "123456abcdefghilmoprstuvw🏦📋",
+  1: "l",
+  2: "lmru",
+  3: "cdgilmst",
+  4: "dl",
+  5: "l",
+  6: "123456abcdefghilmoprstuvw🏦📋"
+};
+
+var indexSectionNames =
+{
+  0: "all",
+  1: "classes",
+  2: "files",
+  3: "functions",
+  4: "variables",
+  5: "typedefs",
+  6: "pages"
+};
+
+var indexSectionLabels =
+{
+  0: "All",
+  1: "Classes",
+  2: "Files",
+  3: "Functions",
+  4: "Variables",
+  5: "Typedefs",
+  6: "Pages"
+};
+
