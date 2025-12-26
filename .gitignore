@@ -1,8 +1,17 @@
-*.[oa]
-*~
-*.mk
-build/
-nbproject/
-.sconsign.dblite
-loanCalculator
-moc*.cc
+# Executables and build artifacts
+*.o
+calc
+calc.exe
+run_tests
+run_tests.exe
+
+# Doxygen artifacts
+latex/
+doxygen_sqlite3.db
+
+# Dependencies 
+/build
+
+# Editor and OS specific files
+.DS_Store
+*.tmp
